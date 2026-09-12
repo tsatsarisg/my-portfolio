@@ -19,8 +19,18 @@ echo ""
 echo -e "${BOLD}Running pre-deploy checks...${RESET}"
 echo ""
 
+# --- Dependency security ---
+echo "1/4  Auditing dependencies and registry signatures..."
+if pnpm audit && pnpm audit signatures; then
+  ok "Dependency security checks passed."
+else
+  fail "Dependency security checks failed. Review the report before deploying."
+  exit 1
+fi
+echo ""
+
 # --- Lint ---
-echo "1/3  Linting..."
+echo "2/4  Linting..."
 if pnpm lint; then
   ok "Lint passed."
 else
@@ -30,7 +40,7 @@ fi
 echo ""
 
 # --- Type check ---
-echo "2/3  Type checking..."
+echo "3/4  Type checking..."
 if pnpm exec tsc --noEmit; then
   ok "Type check passed."
 else
@@ -40,7 +50,7 @@ fi
 echo ""
 
 # --- Build ---
-echo "3/3  Building static export..."
+echo "4/4  Building static export..."
 if pnpm build; then
   ok "Build passed."
 else

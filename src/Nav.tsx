@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "books", label: "Books" },
+  { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -41,7 +42,7 @@ export function Nav({ activeSection }: { activeSection: string }) {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-6">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
@@ -68,7 +69,7 @@ export function Nav({ activeSection }: { activeSection: string }) {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <Button
               variant="outline"
               size="icon"
@@ -95,7 +96,7 @@ export function Nav({ activeSection }: { activeSection: string }) {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 py-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="lg:hidden mt-4 py-4 border-t border-gray-200 dark:border-gray-700">
             <div className="flex flex-col space-y-4">
               {NAV_ITEMS.map((item) => (
                 <button

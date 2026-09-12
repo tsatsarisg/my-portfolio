@@ -9,6 +9,7 @@ import { Hero } from "./sections/Hero";
 import { Skills } from "./sections/Skills";
 import { Books } from "./sections/Books";
 import { Projects } from "./sections/Projects";
+import { Writing } from "./sections/Writing";
 
 export default function Portfolio() {
   return (
@@ -44,6 +45,10 @@ export default function Portfolio() {
 
         <ScrollAnimate variant="fade-up">
           <Books />
+        </ScrollAnimate>
+
+        <ScrollAnimate variant="fade-up">
+          <Writing />
         </ScrollAnimate>
 
         {/* Contact Section */}

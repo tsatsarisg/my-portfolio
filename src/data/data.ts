@@ -8,6 +8,7 @@ export interface Course {
 }
 
 export interface Book {
+  slug: string;
   title: string;
   author: string;
   description: string;
@@ -192,6 +193,7 @@ export const courses: Course[] = [
 
 export const books: Book[] = [
   {
+    slug: "clean-code",
     title: "Clean Code",
     author: "Robert C. Martin",
     description:
@@ -202,6 +204,7 @@ export const books: Book[] = [
     isbn: "978-0132350884",
   },
   {
+    slug: "the-pragmatic-programmer",
     title: "The Pragmatic Programmer",
     author: "Andrew Hunt, David Thomas",
     description:
@@ -212,6 +215,7 @@ export const books: Book[] = [
     isbn: "978-0135957059",
   },
   {
+    slug: "refactoring",
     title: "Refactoring",
     author: "Martin Fowler",
     description:
@@ -222,6 +226,7 @@ export const books: Book[] = [
     isbn: "978-0134757599",
   },
   {
+    slug: "clean-architecture",
     title: "Clean Architecture",
     author: "Robert C. Martin",
     description:
@@ -232,6 +237,7 @@ export const books: Book[] = [
     isbn: "978-0134494169",
   },
   {
+    slug: "domain-driven-design",
     title: "Domain-Driven Design",
     author: "Eric Evans",
     description:
@@ -242,6 +248,7 @@ export const books: Book[] = [
     isbn: "978-0321125217",
   },
   {
+    slug: "designing-data-intensive-applications",
     title: "Designing Data-Intensive Applications",
     author: "Martin Kleppmann",
     description:
@@ -252,6 +259,7 @@ export const books: Book[] = [
     isbn: "978-1449373320",
   },
   {
+    slug: "patterns-of-enterprise-application-architecture",
     title: "Patterns of Enterprise Application Architecture",
     author: "Martin Fowler",
     description:
@@ -262,6 +270,7 @@ export const books: Book[] = [
     isbn: "978-0321127420",
   },
   {
+    slug: "software-architecture-the-hard-parts",
     title: "Software Architecture: The Hard Parts",
     author: "Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani",
     description:
@@ -272,6 +281,7 @@ export const books: Book[] = [
     isbn: "978-1492086895",
   },
   {
+    slug: "implementing-domain-driven-design",
     title: "Implementing Domain-Driven Design",
     author: "Vaughn Vernon",
     description:
@@ -282,6 +292,7 @@ export const books: Book[] = [
     isbn: "978-0321834577",
   },
   {
+    slug: "head-first-design-patterns",
     title: "Head First Design Patterns",
     author: "Eric Freeman, Elisabeth Robson",
     description:
@@ -292,6 +303,7 @@ export const books: Book[] = [
     isbn: "978-1492078005",
   },
   {
+    slug: "test-driven-development-by-example",
     title: "Test Driven Development: By Example",
     author: "Kent Beck",
     description:
@@ -302,6 +314,7 @@ export const books: Book[] = [
     isbn: "978-0321146534",
   },
   {
+    slug: "strategic-monoliths-and-microservices",
     title: "Strategic Monoliths and Microservices",
     author: "Vaughn Vernon, Tomasz Jaskula",
     description:
@@ -312,6 +325,7 @@ export const books: Book[] = [
     isbn: "978-0137355467",
   },
   {
+    slug: "nodejs-design-patterns",
     title: "Node.js Design Patterns",
     author: "Mario Casciaro, Luciano Mammino",
     description:
@@ -322,6 +336,7 @@ export const books: Book[] = [
     isbn: "978-1839214110",
   },
   {
+    slug: "scrum",
     title: "Scrum: The Art of Doing Twice the Work in Half the Time",
     author: "Jeff Sutherland",
     description:
@@ -332,6 +347,7 @@ export const books: Book[] = [
     isbn: "978-0385346450",
   },
   {
+    slug: "elegant-objects",
     title: "Elegant Objects",
     author: "Yegor Bugayenko",
     description:

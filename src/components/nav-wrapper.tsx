@@ -10,6 +10,7 @@ const SECTIONS = [
   "projects",
   "skills",
   "books",
+  "writing",
   "contact",
 ];
 

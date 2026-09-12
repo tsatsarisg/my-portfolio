@@ -15,8 +15,7 @@ export function Books() {
           Books &amp; Courses
         </h2>
         <p className="text-center mb-12 max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
-          Books that shaped how I think about software — and the courses behind
-          the stack.
+          My bookshelf, the ideas I want to remember, and the courses behind the stack.
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {books.slice(0, 3).map((book) => (
@@ -29,7 +28,7 @@ export function Books() {
                   <BookOpen className="w-5 h-5 mt-1 flex-shrink-0 text-blue-600 dark:text-blue-400" />
                   <div>
                     <h3 className="font-semibold mb-1 text-gray-900 dark:text-white">
-                      {book.title}
+                      <Link href={`/books/${book.slug}`} className="hover:text-blue-600 hover:underline dark:hover:text-blue-400">{book.title}</Link>
                     </h3>
                     <p className="text-sm mb-2 text-gray-600 dark:text-gray-300">
                       by {book.author}
@@ -42,6 +41,9 @@ export function Books() {
                 <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
                   {book.category}
                 </span>
+                <Link href={`/books/${book.slug}`} className="mt-4 flex items-center gap-2 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">
+                  Open notebook <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
               </CardContent>
             </Card>
           ))}
@@ -50,7 +52,7 @@ export function Books() {
         <div className="flex flex-wrap justify-center gap-4 mt-12">
           <Button variant="outline" asChild>
             <Link href="/books">
-              All {books.length} books
+              Books &amp; reading notes
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>
