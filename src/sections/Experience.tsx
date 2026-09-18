@@ -1,113 +1,48 @@
-import { Badge } from "@/components/ui/badge";
-import { ScrollAnimate } from "@/components/scroll-animate";
-
 const experiences = [
   {
-    title: "Founding Backend Software Engineer",
+    title: "Founding Backend Engineer",
     company: "Tashita Software Security",
-    period: "May 2025 - Present",
-    bullets: ["More info coming soon."],
-    technologies: [] as string[],
+    period: "May 2025 — Present",
+    bullets: ["Building core backend infrastructure from the ground up for a cybersecurity SaaS startup."],
   },
   {
     title: "Software Engineer",
-    company: "Hellenic Republic Ministry Of National Defence",
-    period: "Oct 2024 - Sept 2025",
+    company: "Hellenic Republic Ministry of National Defence",
+    period: "Oct 2024 — Sep 2025",
     bullets: [
-      "Diagnosed and resolved critical bugs across mission-critical internal web applications used by ministry staff, reducing production incidents and improving system reliability.",
-      "Extended and improved an in-house LLM-powered chatbot, iterating on prompt architecture and backend integration to meaningfully increase response accuracy and uptime.",
-      "Proposed and delivered infrastructure improvements — including caching and containerisation changes — that reduced operational friction and improved long-term maintainability.",
+      "Maintained internal applications used by ministry staff, resolving production bugs and improving reliability.",
+      "Extended an internal LLM chatbot through prompt and backend changes. Improved caching and containerisation across internal systems.",
     ],
-    technologies: ["React", "LLM", "Flask", "Docker", "Redis", "PHP"],
   },
   {
     title: "Full Stack Software Engineer",
     company: "Upstream",
-    period: "Apr 2022 - Oct 2024",
+    period: "Apr 2022 — Oct 2024",
     bullets: [
-      "Built core product features of a high-traffic SaaS platform for SMS campaign management, lead tracking, and event-based analytics — taking ownership end-to-end from architecture through to production deployment.",
-      "Integrated multiple third-party APIs and delivered advanced reporting dashboards and visitor-tracking tooling actively used by enterprise clients across the platform.",
-      "Introduced and championed DDD and TDD practices across the engineering team, contributed to architecture reviews, and raised the bar for code quality through regular and substantive code reviews.",
-    ],
-    technologies: [
-      "TypeScript",
-      "Node.js",
-      "React",
-      "MongoDB",
-      "Kafka",
-      "ElasticSearch",
-      "Docker",
-      "TDD",
-      "DDD",
+      "Owned features from architecture to deployment for a SaaS platform covering SMS campaigns, lead tracking, and event analytics.",
+      "Delivered API integrations, reporting dashboards, and visitor tracking for enterprise clients.",
+      "Introduced domain-driven design and test-driven development practices, and contributed to architecture reviews and code reviews.",
     ],
   },
 ];
 
 export function Experience() {
   return (
-    <section id="experience" className="px-6 py-16 bg-white dark:bg-gray-900">
-      <div className="container mx-auto">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-center text-gray-900 dark:text-white">
-            Work Experience
-          </h2>
-
-          {/* Timeline */}
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gray-200 dark:bg-gray-600" />
-
-            <div className="space-y-12">
-              {experiences.map((exp, index) => (
-                <ScrollAnimate
-                  key={exp.company}
-                  variant="fade-up"
-                  delay={index * 100}
-                >
-                  <div className="relative">
-                    {/* Timeline dot */}
-                    <div className="absolute left-0 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-gray-900 z-10" />
-
-                    {/* Content */}
-                    <div className="pl-8">
-                      <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5">
-                        <div className="flex flex-col gap-2 mb-4">
-                          <Badge variant="outline" className="w-fit text-xs">
-                            {exp.period}
-                          </Badge>
-                          <h3 className="text-xl font-semibold">{exp.title}</h3>
-                          <p className="text-base font-medium text-muted-foreground">
-                            {exp.company}
-                          </p>
-                        </div>
-                        <ul className="space-y-2 mb-4">
-                          {exp.bullets.map((bullet) => (
-                            <li
-                              key={bullet}
-                              className="flex gap-2 text-sm text-muted-foreground"
-                            >
-                              <span className="text-primary mt-0.5 shrink-0">▸</span>
-                              {bullet}
-                            </li>
-                          ))}
-                        </ul>
-                        {exp.technologies.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
-                            {exp.technologies.map((tech) => (
-                              <Badge key={tech} variant="secondary">
-                                {tech}
-                              </Badge>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </ScrollAnimate>
-              ))}
+    <section id="experience" className="border-t py-16 sm:py-20">
+      <h2 className="section-title">Experience</h2>
+      <div className="mt-10 space-y-10">
+        {experiences.map((experience) => (
+          <article key={experience.company} className="grid gap-3 sm:grid-cols-[11rem_1fr] sm:gap-8">
+            <p className="pt-1 text-sm text-muted-foreground">{experience.period}</p>
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight">{experience.title}</h3>
+              <p className="mt-1 text-sm text-primary">{experience.company}</p>
+              <ul className="mt-4 space-y-3 text-muted-foreground">
+                {experience.bullets.map((bullet) => <li key={bullet} className="leading-relaxed">{bullet}</li>)}
+              </ul>
             </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

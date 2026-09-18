@@ -144,3 +144,56 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* A restrained editorial layout for the professional profile. */
+.portfolio section[id] {
+  scroll-margin-top: 9rem;
+}
+
+.portfolio .section-title {
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.portfolio .quiet-link {
+  color: var(--muted-foreground);
+  text-underline-offset: 0.25em;
+}
+
+.portfolio .quiet-link:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.portfolio :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+@media (min-width: 640px) {
+  .portfolio section[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+.collection-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  margin-top: 0.5rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 400;
+}
+
+.portfolio :is(input, select):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

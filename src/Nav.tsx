@@ -1,120 +1,26 @@
 "use client";
 
-import { useState } from "react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
-import { Sun, Moon, X, Menu } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 
-const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "books", label: "Books" },
-  { id: "writing", label: "Writing" },
-  { id: "contact", label: "Contact" },
-];
-
-export function Nav({ activeSection }: { activeSection: string }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export function Nav({ hasWriting = false }: { hasWriting?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
 
-  const toggleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setIsMenuOpen(false);
-  };
-
   return (
-    <nav
-      aria-label="Main navigation"
-      className="fixed top-0 left-0 right-0 backdrop-blur-md border-b z-50 bg-white/90 dark:bg-gray-900/90 border-gray-200 dark:border-gray-700"
-    >
-      <div className="max-w-5xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="font-bold text-xl text-gray-900 dark:text-white">
-            George Tsatsaris
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-6">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`text-sm font-medium transition-colors hover:text-blue-600 py-2 ${
-                  activeSection === item.id
-                    ? "text-blue-600"
-                    : "text-gray-600 dark:text-gray-300"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-            >
-              <Sun className="w-4 h-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute w-4 h-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-            >
-              <Sun className="w-4 h-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute w-4 h-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
-            </Button>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-900 dark:text-white p-2"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMenuOpen}
-            >
-              {isMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button>
-          </div>
+    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-sm">
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 sm:px-10">
+        <a href="#home" className="inline-flex min-h-11 items-center text-sm font-semibold tracking-tight">George Tsatsaris</a>
+        <button type="button" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} aria-label="Toggle colour theme" className="relative flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground sm:order-last">
+          <Sun aria-hidden="true" className="h-4 w-4 dark:hidden" />
+          <Moon aria-hidden="true" className="hidden h-4 w-4 dark:block" />
+        </button>
+        <div className="flex w-full items-center gap-5 text-sm sm:ml-auto sm:w-auto sm:gap-6">
+          <a className="quiet-link inline-flex min-h-11 items-center" href="#experience">Experience</a>
+          <a className="quiet-link inline-flex min-h-11 items-center" href="#projects">Work</a>
+          {hasWriting && <a className="quiet-link inline-flex min-h-11 items-center" href="#writing">Writing</a>}
+          <a className="quiet-link inline-flex min-h-11 items-center" href="#contact">Contact</a>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="lg:hidden mt-4 py-4 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex flex-col space-y-4">
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`text-left text-sm font-medium transition-colors hover:text-blue-600 py-2 ${
-                    activeSection === item.id
-                      ? "text-blue-600"
-                      : "text-gray-600 dark:text-gray-300"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

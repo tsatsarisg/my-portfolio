@@ -1,81 +1,40 @@
-import { ScrollProgress } from "@/components/scroll-progress";
-import { ScrollAnimate } from "@/components/scroll-animate";
-import { NavWrapper } from "@/components/nav-wrapper";
-import { Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { Nav } from "./Nav";
 import { Experience } from "./sections/Experience";
-import { About } from "./sections/About";
+import { Education } from "./sections/Education";
 import { Hero } from "./sections/Hero";
-import { Skills } from "./sections/Skills";
-import { Books } from "./sections/Books";
 import { Projects } from "./sections/Projects";
 import { Writing } from "./sections/Writing";
+import { getPosts } from "@/lib/posts";
 
 export default function Portfolio() {
+  const posts = getPosts(false).slice(0, 3);
+
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-gray-900 focus:rounded-md focus:shadow-lg"
-      >
+    <div className="portfolio min-h-screen bg-background text-foreground">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded focus:bg-background focus:p-4">
         Skip to main content
       </a>
-
-      <ScrollProgress />
-      <NavWrapper />
-
-      <main id="main-content">
+      <Nav hasWriting={posts.length > 0} />
+      <main id="main-content" className="mx-auto max-w-5xl px-6 sm:px-10">
         <Hero />
-
-        <ScrollAnimate variant="fade-up">
-          <About />
-        </ScrollAnimate>
-
-        <ScrollAnimate variant="fade-up">
-          <Experience />
-        </ScrollAnimate>
-
-        <ScrollAnimate variant="fade-up">
-          <Projects />
-        </ScrollAnimate>
-
-        <ScrollAnimate variant="fade-up">
-          <Skills />
-        </ScrollAnimate>
-
-        <ScrollAnimate variant="fade-up">
-          <Books />
-        </ScrollAnimate>
-
-        <ScrollAnimate variant="fade-up">
-          <Writing />
-        </ScrollAnimate>
-
-        {/* Contact Section */}
-        <ScrollAnimate variant="fade-in">
-          <section
-            id="contact"
-            className="px-6 py-16 bg-gray-900 dark:bg-gray-950 text-white"
-          >
-            <div className="max-w-5xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-3">Get in touch</h2>
-              <Button size="lg" asChild>
-                <a href="mailto:tsatsarisgiorgos@gmail.com">
-                  <Mail className="w-4 h-4 mr-2" />
-                  tsatsarisgiorgos@gmail.com
-                </a>
-              </Button>
-            </div>
-          </section>
-        </ScrollAnimate>
+        <Experience />
+        <Education />
+        <Projects />
+        {posts.length > 0 && <Writing posts={posts} />}
+        <section id="contact" className="border-t py-16 sm:py-20">
+          <h2 className="section-title">Get in touch</h2>
+          <p className="mt-4 max-w-xl text-muted-foreground">For engineering roles, architecture discussions, or a conversation about your next project.</p>
+          <a className="mt-6 inline-block break-all text-lg font-medium text-primary underline-offset-4 hover:underline" href="mailto:tsatsarisgiorgos@gmail.com">tsatsarisgiorgos@gmail.com</a>
+          <div className="mt-5 flex gap-6 text-sm">
+            <a className="quiet-link" href="https://github.com/tsatsarisg">GitHub</a>
+            <a className="quiet-link" href="https://www.linkedin.com/in/tsatsarisg/">LinkedIn</a>
+          </div>
+        </section>
       </main>
-
-      {/* Footer */}
-      <footer className="px-6 py-8 text-center border-t bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-800">
-        <p>
-          &copy; {new Date().getFullYear()} George Tsatsaris. Built with React,
-          Next.js and Tailwind CSS.
-        </p>
+      <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t px-6 py-8 text-sm text-muted-foreground sm:px-10">
+        <p>© {new Date().getFullYear()} George Tsatsaris</p>
+        <div className="flex gap-5"><Link className="quiet-link" href="/books">Reading</Link></div>
       </footer>
     </div>
   );

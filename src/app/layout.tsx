@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | George Tsatsaris",
   },
   description:
-    "Founding Software Engineer specializing in Backend Architecture, API Development, Node.js, TypeScript, and React. View my projects, skills, and experience.",
+    "Founding backend engineer building cybersecurity infrastructure. Experience and selected work in backend systems, domain boundaries, and durable execution.",
   keywords: [
     "Software Engineer",
     "Backend Developer",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "George Tsatsaris | Software Engineer",
     description:
-      "Founding Software Engineer specializing in Backend Architecture, API Development, Node.js, TypeScript, and React.",
+      "Founding backend engineer. Experience and selected work in backend systems, architecture, and durable execution.",
     url: BASE_URL,
     siteName: "George Tsatsaris Portfolio",
     locale: "en_US",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "George Tsatsaris | Software Engineer",
     description:
-      "Founding Software Engineer specializing in Backend Architecture, API Development, Node.js, TypeScript, and React.",
+      "Founding backend engineer. Experience and selected work in backend systems, architecture, and durable execution.",
     images: ["/og-image.png"],
   },
   alternates: {

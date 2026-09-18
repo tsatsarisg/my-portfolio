@@ -6,18 +6,18 @@ import { SITE_URL } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "Books",
   description:
-    "Books I’ve read on software engineering, architecture, and more.",
+    "My reading in software design, architecture, and engineering practice.",
   alternates: { canonical: `${SITE_URL}/books` },
   openGraph: {
     title: "Books",
-    description: "Books I’ve read on software engineering, architecture, and more.",
+    description: "My reading in software design, architecture, and engineering practice.",
     url: `${SITE_URL}/books`,
     images: [`${SITE_URL}/og-image.png`],
   },
   twitter: {
     card: "summary_large_image",
     title: "Books",
-    description: "Books I’ve read on software engineering, architecture, and more.",
+    description: "My reading in software design, architecture, and engineering practice.",
     images: [`${SITE_URL}/og-image.png`],
   },
 };

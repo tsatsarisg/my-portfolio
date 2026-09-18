@@ -72,7 +72,7 @@ git push origin your-feature-branch
 | What to update | Where |
 |----------------|-------|
 | Skills, experience, projects | `src/sections/` |
-| Books / courses data | `src/data/data.ts` |
+| Books data | `src/data/data.ts` |
 | SEO metadata | `src/app/layout.tsx` |
 | Structured data (JSON-LD) | `src/app/page.tsx` |
 | Articles | `content/posts/*.md` — see below |
@@ -110,7 +110,7 @@ The title, date, and description are required. Reading time is estimated automat
 
 ## Bookshelf
 
-Manage book titles, authors, descriptions, categories, ratings, and page counts in `src/data/data.ts`. The Books page supports search, category filters, and sorting by title. Files in `content/books/` are not loaded or published by the site; files committed to a public repository remain visible on GitHub.
+Manage book titles, authors, descriptions, and categories in `src/data/data.ts`. The Books page supports search, category filters, and sorting by title. Files in `content/books/` are not loaded or published by the site; files committed to a public repository remain visible on GitHub.
 
 ## Dependency security
 

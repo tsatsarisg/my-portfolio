@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { books, courses } from "@/data/data";
+import { books } from "@/data/data";
 import { BookOpen, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -12,10 +12,10 @@ export function Books() {
     >
       <div className="max-w-5xl mx-auto">
         <h2 className="text-3xl font-bold mb-8 text-center text-gray-900 dark:text-white">
-          Books &amp; Courses
+          Books
         </h2>
         <p className="text-center mb-12 max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
-          Books and courses that have shaped my work.
+          Books that have shaped my work.
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {books.slice(0, 3).map((book) => (
@@ -50,12 +50,6 @@ export function Books() {
           <Button variant="outline" asChild>
             <Link href="/books">
               All {books.length} books
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
-          </Button>
-          <Button variant="outline" asChild>
-            <Link href="/courses">
-              All {courses.length} courses
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>

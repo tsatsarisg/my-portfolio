@@ -1,73 +1,67 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { GithubIcon } from "@/components/icons";
-import { Lock } from "lucide-react";
 import { projects } from "@/data/data";
 
+const selected = [
+  {
+    title: "Agent Harness",
+    problem: "An agent runtime that can resume interrupted work.",
+    decision: "Each model turn and tool call is a durable step backed by DBOS and Postgres. A live inspector exposes the event log; privileged tools pause for approval.",
+    tradeoff: "Durable execution adds a database and workflow layer in exchange for recovery across process failures.",
+    stack: "TypeScript / DBOS / PostgreSQL",
+  },
+  {
+    title: "Auth Server",
+    problem: "An authentication service with explicit domain boundaries.",
+    decision: "Identity and Authentication are separate contexts with a one-way dependency enforced by lint rules. Refresh-token rotation detects reuse; architectural decisions are recorded alongside the code.",
+    tradeoff: "Persistence ports allow Postgres and MongoDB implementations, at the cost of maintaining an additional abstraction.",
+    stack: "NestJS / TypeScript / PostgreSQL / MongoDB",
+  },
+  {
+    title: "Toolwright",
+    problem: "A terminal coding agent with control over its execution loop.",
+    decision: "A custom loop built on the Vercel AI SDK handles tool calls, approvals, and session persistence. Single- and multi-turn evaluations check behaviour.",
+    tradeoff: "Owning the loop gives direct control over agent behaviour and makes its orchestration my responsibility to maintain.",
+    stack: "TypeScript / Node.js / Vercel AI SDK",
+  },
+];
+
 export function Projects() {
+  const others = projects.filter((project) => !selected.some((item) => item.title === project.title));
+
   return (
-    <section
-      id="projects"
-      className="px-6 py-16 bg-gray-50 dark:bg-gray-800"
-    >
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl font-bold mb-3 text-center text-gray-900 dark:text-white">
-          Projects
-        </h2>
-        <p className="text-center text-gray-500 dark:text-gray-400 mb-12 max-w-2xl mx-auto text-sm">
-          Side projects are where I pressure-test architecture ideas — the same
-          discipline across TypeScript, Go, and C#.
-        </p>
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((project) => (
-            <Card
-              key={project.title}
-              className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <CardContent className="p-6 h-full flex flex-col">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                  {project.title}
-                </h3>
-                <p className="text-sm font-medium text-primary mb-3">
-                  {project.tagline}
-                </p>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 rounded text-xs bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-auto">
-                  {project.github ? (
-                    <Button variant="outline" size="sm" asChild>
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <GithubIcon className="w-3 h-3" />
-                        Code
-                      </a>
-                    </Button>
-                  ) : (
-                    <span className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 h-9">
-                      <Lock className="w-3 h-3" />
-                      Private repository
-                    </span>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+    <section id="projects" className="border-t py-16 sm:py-20">
+      <h2 className="section-title">Selected work</h2>
+      <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">Independent projects exploring recovery, domain boundaries, and control over execution.</p>
+      <div className="mt-10 divide-y">
+        {selected.map((project, index) => {
+          const source = projects.find((item) => item.title === project.title)?.github;
+          return (
+            <article key={project.title} className="grid gap-5 py-9 first:pt-0 sm:grid-cols-[11rem_1fr] sm:gap-8">
+              <div>
+                <p className="mb-3 font-mono text-xs text-muted-foreground" aria-hidden="true">0{index + 1}</p>
+                <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
+                {source && <a href={source} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline">View source <span aria-hidden="true" className="ml-2">↗</span></a>}
+              </div>
+              <div>
+                <p className="font-medium">{project.problem}</p>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{project.decision}</p>
+                <p className="mt-4 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Trade-off. </span>{project.tradeoff}</p>
+                <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{project.stack}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
+      <details className="mt-5 border-t pt-6">
+        <summary className="w-fit cursor-pointer py-2 text-sm font-medium text-muted-foreground">Other projects</summary>
+        <ul className="mt-4 space-y-5">
+          {others.map((project) => (
+            <li key={project.title} className="text-sm leading-relaxed">
+              {project.github ? <a className="font-medium text-primary underline-offset-4 hover:underline" href={project.github}>{project.title} ↗</a> : <span className="font-medium">{project.title}</span>}
+              <p className="mt-1 text-muted-foreground">{project.title === "go-fit" ? "Go backend for users and workouts, with domain boundaries, authentication, and database migrations." : project.title === "Soccer Tournaments" ? "Tournament management API built with C# and .NET 10 as a modular monolith, with a Next.js frontend." : "A platform connecting farm employers with seasonal workers."}{!project.github && " Private repository."}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
