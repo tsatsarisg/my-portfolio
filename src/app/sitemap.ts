@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { getPosts, SITE_URL } from "@/lib/posts";
-import { getBooksWithNotes } from "@/lib/book-notes";
 
 export const dynamic = "force-static";
 
@@ -16,12 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.date,
       changeFrequency: "monthly" as const,
       priority: 0.7,
-    })),
-    ...getBooksWithNotes(false).filter((book) => book.notes).map((book) => ({
-      url: `${SITE_URL}/books/${book.slug}`,
-      lastModified: book.notes!.updated,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
     })),
   ];
 }

@@ -73,7 +73,6 @@ git push origin your-feature-branch
 |----------------|-------|
 | Skills, experience, projects | `src/sections/` |
 | Books / courses data | `src/data/data.ts` |
-| Book notes | `content/books/<book-slug>.md` — see below |
 | SEO metadata | `src/app/layout.tsx` |
 | Structured data (JSON-LD) | `src/app/page.tsx` |
 | Articles | `content/posts/*.md` — see below |
@@ -109,46 +108,9 @@ More thoughts, with **bold**, *italics*, and [links](https://example.com).
 
 The title, date, and description are required. Reading time is estimated automatically. Published posts appear newest first, with the latest three on the homepage. You can rename or delete the starter draft; the site also builds with no published articles. Draft files committed to a public repository are still visible on GitHub.
 
-## Keeping a reading notebook
+## Bookshelf
 
-Each book has a notebook at `/my-portfolio/books/<slug>`. Its stable `slug` is listed alongside the title in `src/data/data.ts`. The Books page searches book titles, authors, descriptions, categories, and the full text of visible notes. Use **With notes** to narrow the shelf and **Recently noted** to revisit updated notebooks.
-
-Create one Markdown file per book in `content/books/`, matching its slug. For example, notes for The Pragmatic Programmer go in `content/books/the-pragmatic-programmer.md`. Copy the `content/books/clean-code.md` template and replace its prompts with your own notes:
-
-```md
----
-updated: "2026-09-12"
-draft: true
----
-
-## My takeaways
-
-- An idea to remember, written in your own words.
-
-## Passages worth remembering
-
-### A memorable idea
-
-> A short passage you selected from the book.
-
-Chapter and page number, including the edition if useful.
-
-**Why it stayed with me:** Your own reflection.
-
-## Ideas to try
-
-- Something to apply in your work or everyday life.
-
-## Revisiting the book
-
-### 2026-09-12
-
-What you think about the idea now.
-```
-
-Preview with `pnpm dev`, then set `draft: false` to make the notes public on the next deployment. Omitting `draft` also publishes the notes; the starter template explicitly uses `true` so its prompts do not appear on the live site. Update the `updated` date whenever you add a passage or revisit a thought. The book title, author, rating, and other details come from the existing book data, so you only maintain the notes here.
-
-Draft notes are visible in local development and excluded from production pages, search data, and the sitemap. A book without published notes still has its book details and an empty notebook page. Drafts committed to a public repository remain visible on GitHub. This is a Markdown publishing workflow: edit files and deploy to save changes to the public notebook; there is no browser editor.
+Manage book titles, authors, descriptions, categories, ratings, and page counts in `src/data/data.ts`. The Books page supports search, category filters, and sorting by title. Files in `content/books/` are not loaded or published by the site; files committed to a public repository remain visible on GitHub.
 
 ## Dependency security
 

@@ -13,7 +13,7 @@ export interface Book {
   author: string;
   description: string;
   category: string;
-  rating: number;
+  rating?: number;
   pages: number;
   isbn: string;
 }
@@ -192,6 +192,16 @@ export const courses: Course[] = [
 ];
 
 export const books: Book[] = [
+  {
+    slug: "learning-domain-driven-design",
+    title: "Learning Domain-Driven Design",
+    author: "Vlad Khononov",
+    description:
+      "A practical guide to connecting business strategy with software models, boundaries, and implementation choices.",
+    category: "Architecture",
+    pages: 342,
+    isbn: "9781098100124",
+  },
   {
     slug: "clean-code",
     title: "Clean Code",
