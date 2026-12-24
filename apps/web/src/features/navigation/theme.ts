@@ -24,8 +24,14 @@ function saveTheme(theme: string) {
 
 document.querySelector('.theme-toggle')?.addEventListener('click', () => {
   const theme = isDark() ? 'light' : 'dark'
-  root.dataset['theme'] = theme
-  matchBrowserBars()
+  // Saved first: the crossfade starts a moment later, and the visitor may already be leaving the page.
   saveTheme(theme)
+  const show = () => {
+    root.dataset['theme'] = theme
+    matchBrowserBars()
+  }
+  const crossfade = 'startViewTransition' in document && matchMedia('(prefers-reduced-motion: no-preference)').matches
+  if (crossfade) document.startViewTransition(show)
+  else show()
 })
 matchBrowserBars()

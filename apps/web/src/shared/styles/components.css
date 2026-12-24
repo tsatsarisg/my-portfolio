@@ -18,14 +18,10 @@
   white-space: nowrap;
 }
 .card {
-  padding: 1.25rem;
+  padding: var(--card-padding);
   border: 1px solid var(--card-edge);
   border-radius: var(--radius-card);
   background: var(--surface);
-
-  @media (width >= 48rem) {
-    padding: 1.75rem;
-  }
 }
 
 /* A card of divided rows. A leading .small is the label, which gets its own column when there is room. */
@@ -79,7 +75,6 @@
 .button-primary {
   background: var(--ink);
   color: var(--page);
-
   @media (hover: hover) {
     &:hover {
       background: var(--action-hover);
@@ -124,6 +119,7 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       background-color 140ms ease-out,
+      color 140ms ease-out,
       scale 520ms var(--ease-spring);
 
     &:active {

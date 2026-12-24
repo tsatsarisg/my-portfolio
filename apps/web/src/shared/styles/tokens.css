@@ -25,6 +25,8 @@
   --shadow-float:
     inset 0 1px 0 var(--glass-highlight), 0 12px 32px -10px var(--glass-shadow), 0 2px 8px -2px var(--glass-shadow);
 
+  /* Every card uses this, so text lines up from one card to the next. */
+  --card-padding: 1.25rem;
   --radius-card: 28px;
   --radius-field: 16px;
 
@@ -57,6 +59,11 @@
     0.999,
     1
   );
+}
+@media (width >= 40rem) {
+  :root {
+    --card-padding: 1.75rem;
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root {

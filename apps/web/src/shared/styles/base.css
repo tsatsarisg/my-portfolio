@@ -18,7 +18,7 @@
   }
 }
 
-/* Moving between pages crossfades the content while the bars stay put. */
+/* Moving between pages, or switching theme, crossfades. The bars look the same on both sides, so they seem to stay put. */
 @media (prefers-reduced-motion: no-preference) {
   :root {
     scroll-behavior: smooth;
@@ -60,6 +60,10 @@ h3 {
   line-height: 1.12;
   text-wrap: balance;
 }
+/* No single words left on a last line. */
+p {
+  text-wrap: pretty;
+}
 h2 {
   font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
   font-weight: 700;
@@ -83,4 +87,8 @@ strong {
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+/* One see-through grey for both schemes: here light-dark() follows the page, not a card with the opposite scheme. */
+::selection {
+  background: rgb(128 128 133 / 28%);
 }

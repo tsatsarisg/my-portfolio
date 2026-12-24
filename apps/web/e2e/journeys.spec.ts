@@ -44,9 +44,3 @@ test('a chosen theme is kept on the next page', async ({ page }) => {
   await page.goto('./books')
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(242, 242, 243)')
 })
-
-test('copying the email address is confirmed', async ({ page }) => {
-  await page.goto('./')
-  await page.getByRole('button', { name: 'Copy email' }).click()
-  await expect(page.getByRole('status')).toHaveText(/copied|copy the email/)
-})

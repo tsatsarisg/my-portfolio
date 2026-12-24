@@ -13,9 +13,6 @@ import Section from '@/shared/Section.astro'
     <a class="button button-primary pressable" href={`mailto:${profile.email}`}>
       {profile.email}
     </a>
-    <button class="button button-tinted pressable copy-email" type="button" value={profile.email} hidden>
-      Copy email
-    </button>
     <a class="button button-tinted pressable" href={profile.github} rel="me">
       GitHub
     </a>
@@ -23,12 +20,7 @@ import Section from '@/shared/Section.astro'
       LinkedIn
     </a>
   </div>
-  <p class="sr-only copy-announcement" role="status"></p>
 </Section>
-
-<script>
-  import './copy-email'
-</script>
 
 <style>
   .contact {
@@ -38,16 +30,12 @@ import Section from '@/shared/Section.astro'
   .actions {
     justify-content: center;
   }
-  .copy-email {
-    min-inline-size: 9rem;
-  }
   @media (width < 40rem) {
     .actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .button-primary,
-    .copy-email {
+    .button-primary {
       grid-column: 1 / -1;
     }
   }
