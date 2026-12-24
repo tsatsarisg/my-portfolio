@@ -35,3 +35,7 @@ Each feature keeps its content, components, styles, browser code and unit tests 
 - `apps/web/e2e`: browser tests
 
 See [PUBLISHING.md](./PUBLISHING.md) for writing articles and deploying.
+
+## License
+
+All rights reserved. This repository is public so that people can read it. Employers and clients may run it locally to evaluate my work; any other use or copying needs my permission. See [LICENSE](./LICENSE).
