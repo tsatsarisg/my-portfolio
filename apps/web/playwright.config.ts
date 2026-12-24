@@ -17,10 +17,10 @@ export default defineConfig({
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   reporter: ci ? 'github' : 'list',
-  use: { baseURL: `http://localhost:${PORT}/my-portfolio/`, trace: 'retain-on-failure' },
+  use: { baseURL: `http://localhost:${PORT}/`, trace: 'retain-on-failure' },
   // Tests run against the built site, so build it first.
   // --ignore-lock keeps Astro in the foreground, where Playwright can stop it.
-  webServer: { command: `pnpm preview --port ${PORT} --ignore-lock`, url: `http://localhost:${PORT}/my-portfolio/` },
+  webServer: { command: `pnpm preview --port ${PORT} --ignore-lock`, url: `http://localhost:${PORT}/` },
   projects: [
     { name: 'iPhone SE', use: apple(375, 667) },
     { name: 'iPhone', use: apple(402, 874) },

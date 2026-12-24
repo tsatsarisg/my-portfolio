@@ -1,13 +1,12 @@
 ---
 import Layout from '@/shared/Layout.astro'
 import PageTitle from '@/shared/PageTitle.astro'
-import { link } from '@/shared/site'
 ---
 
 <Layout path="/404" title="Page not found | George Tsatsaris" description="This page does not exist." noindex>
   <PageTitle title="Page not found" intro="This address doesn’t lead anywhere. It may have moved.">
     <div class="actions">
-      <a class="button button-primary pressable" href={link('/')}>
+      <a class="button button-primary pressable" href="/">
         Go to the home page
       </a>
     </div>

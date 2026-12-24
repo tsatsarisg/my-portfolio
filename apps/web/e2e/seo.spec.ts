@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const SITE = 'https://tsatsarisg.github.io/my-portfolio'
+const SITE = 'https://tsatsarisg.github.io'
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'The markup is the same in every browser')
 
@@ -27,6 +27,10 @@ test('missing and empty pages stay out of search results', async ({ page }) => {
 test('the sitemap lists only pages that can be indexed', async ({ request }) => {
   const xml = await (await request.get('./sitemap.xml')).text()
   expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)).toEqual([`${SITE}/`, `${SITE}/books`])
+})
+
+test('robots.txt points to the sitemap', async ({ request }) => {
+  expect(await (await request.get('./robots.txt')).text()).toContain(`Sitemap: ${SITE}/sitemap.xml`)
 })
 
 test('the home page describes George to search engines', async ({ page }) => {

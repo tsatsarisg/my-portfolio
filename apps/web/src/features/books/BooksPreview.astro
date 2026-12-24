@@ -1,6 +1,5 @@
 ---
 import Section from '@/shared/Section.astro'
-import { link } from '@/shared/site'
 
 import BookList from './BookList.astro'
 import { books } from './books'
@@ -8,7 +7,7 @@ import { books } from './books'
 
 <Section id="books" title="Books">
   <BookList books={books.slice(0, 3)} heading="h3" />
-  <a class="button button-tinted pressable" href={link('/books')}>
+  <a class="button button-tinted pressable" href="/books">
     See all {books.length} books
   </a>
 </Section>

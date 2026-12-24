@@ -10,7 +10,7 @@
     "typecheck": "astro check",
     "test": "node --test 'src/**/*.test.ts'",
     "test:e2e": "playwright test",
-    "assets": "node scripts/generate-og-image.mjs"
+    "assets": "node scripts/generate-images.mjs"
   },
   "dependencies": {
     "astro": "7.5.2"

@@ -1,6 +1,6 @@
 # George Tsatsaris: portfolio
 
-Personal site built with Astro and deployed to GitHub Pages: https://tsatsarisg.github.io/my-portfolio
+Personal site built with Astro and deployed to GitHub Pages: https://tsatsarisg.github.io
 
 ## Run it
 
@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://localhost:4321/my-portfolio/.
+Open http://localhost:4321/.
 
 | Command          | What it does                                     |
 | ---------------- | ------------------------------------------------ |

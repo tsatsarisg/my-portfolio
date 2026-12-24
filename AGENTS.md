@@ -1,6 +1,6 @@
 # George Tsatsaris portfolio
 
-A static Astro 7 site in a pnpm workspace, deployed to GitHub Pages under `/my-portfolio`.
+A static Astro 7 site in a pnpm workspace, deployed to GitHub Pages at https://tsatsarisg.github.io.
 
 - Code is sliced by feature in `apps/web/src/features/*`: content, components, styles, browser code and unit tests sit together. `pages` only puts features together, and `shared` holds what several features use.
 - Projects are in `features/projects/projects.ts`, roles in `features/experience/roles.ts` and books in `features/books/books.ts`. Before adding a project link, check that its repository is public.

@@ -2,7 +2,6 @@
 import { getPosts } from '@/features/writing/posts'
 import Icon from '@/shared/Icon.astro'
 import { profile } from '@/shared/profile'
-import { link } from '@/shared/site'
 
 import type { TabId } from './tabs'
 import { mainTabs } from './tabs'
@@ -15,7 +14,7 @@ interface Props {
 const { current, home } = Astro.props
 const tabs = mainTabs((await getPosts()).length > 0)
 const selected = tabs.findIndex(({ id }) => id === current)
-const homePath = home ? '' : link('/')
+const homePath = home ? '' : '/'
 ---
 
 <header>

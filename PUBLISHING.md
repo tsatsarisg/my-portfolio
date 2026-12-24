@@ -9,8 +9,8 @@ How to develop, ship changes, and deploy this portfolio to GitHub Pages.
 Install Node.js 26 (the version in `.nvmrc`) and pnpm using the [current installation guide](https://pnpm.io/installation).
 
 ```bash
-git clone https://github.com/tsatsarisg/my-portfolio.git
-cd my-portfolio
+git clone https://github.com/tsatsarisg/tsatsarisg.github.io.git
+cd tsatsarisg.github.io
 pnpm --version # should match the packageManager pin in package.json
 pnpm install --frozen-lockfile
 ```
@@ -27,7 +27,7 @@ pnpm install --frozen-lockfile
 
 ```bash
 pnpm dev
-# edit files, preview at http://localhost:4321/my-portfolio/
+# edit files, preview at http://localhost:4321/
 ```
 
 ### 2. Run pre-checks before pushing
@@ -56,7 +56,7 @@ git push origin your-feature-branch
 
 - Merging to `main` triggers `deploy.yml` automatically
 - GitHub Actions builds the static export and publishes it to GitHub Pages
-- Live URL updates in ~1–2 minutes: https://tsatsarisg.github.io/my-portfolio
+- Live URL updates in ~1–2 minutes: https://tsatsarisg.github.io
 
 ---
 
@@ -69,26 +69,26 @@ git push origin your-feature-branch
 
 ## Updating content
 
-| What to update              | Where                                                                                         |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| Experience                  | `apps/web/src/features/experience/roles.ts`                                                   |
-| Projects                    | `apps/web/src/features/projects/projects.ts`                                                  |
-| Books                       | `apps/web/src/features/books/books.ts`                                                        |
-| Email and profile links     | `apps/web/src/shared/profile.ts`                                                              |
-| Headline and intro          | `apps/web/src/features/hero/Hero.astro`                                                       |
-| Design tokens               | `apps/web/src/shared/styles/tokens.css`; each component holds its own styles                  |
-| SEO metadata                | `apps/web/src/features/seo/Seo.astro`; titles and descriptions are in `apps/web/src/pages/`   |
-| Structured data (JSON-LD)   | `apps/web/src/features/seo/structured-data.ts`                                                |
-| Articles                    | `apps/web/content/posts/*.md`, see below                                                      |
-| Sitemap                     | `apps/web/src/pages/sitemap.xml.ts`; published articles are included automatically            |
-| Favicon                     | `apps/web/public/favicon.svg`                                                                 |
-| Social image and touch icon | Edit `apps/web/scripts/generate-og-image.mjs`, then run `pnpm --filter @portfolio/web assets` |
+| What to update            | Where                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Experience                | `apps/web/src/features/experience/roles.ts`                                                                                     |
+| Projects                  | `apps/web/src/features/projects/projects.ts`                                                                                    |
+| Books                     | `apps/web/src/features/books/books.ts`                                                                                          |
+| Email and profile links   | `apps/web/src/shared/profile.ts`                                                                                                |
+| Headline and intro        | `apps/web/src/features/hero/Hero.astro`                                                                                         |
+| Design tokens             | `apps/web/src/shared/styles/tokens.css`; each component holds its own styles                                                    |
+| SEO metadata              | `apps/web/src/features/seo/Seo.astro`; titles and descriptions are in `apps/web/src/pages/`                                     |
+| Structured data (JSON-LD) | `apps/web/src/features/seo/structured-data.ts`                                                                                  |
+| Articles                  | `apps/web/content/posts/*.md`, see below                                                                                        |
+| Sitemap                   | `apps/web/src/pages/sitemap.xml.ts`; published articles are included automatically                                              |
+| Logo                      | Edit `apps/web/public/favicon.svg`, then run `pnpm --filter @portfolio/web assets` to redraw the PNG icons and the social image |
+| Social image text         | `apps/web/scripts/generate-images.mjs`, then run the same command                                                               |
 
 ---
 
 ## Writing articles
 
-1. Copy `apps/web/content/posts/my-first-article.md` to a new `.md` file in the same folder. Use lowercase words separated by hyphens, such as `learning-to-slow-down.md`. The filename becomes `/my-portfolio/writing/learning-to-slow-down`.
+1. Copy `apps/web/content/posts/my-first-article.md` to a new `.md` file in the same folder. Use lowercase words separated by hyphens, such as `learning-to-slow-down.md`. The filename becomes `/writing/learning-to-slow-down`.
 2. Set the header fields and write the article below the closing `---`:
 
 ```md
@@ -106,8 +106,8 @@ Your opening paragraph.
 More thoughts, with **bold**, _italics_, and [links](https://example.com).
 ```
 
-3. Run `pnpm dev` and visit `http://localhost:4321/my-portfolio/writing`. Drafts appear here with a preview label. Markdown supports headings, lists, quotes, fenced code blocks, and images. MDX/JSX is not rendered.
-4. For an image, place it in `apps/web/public/images/` and write `![Descriptive alt text](/images/photo.jpg)`. Root-relative links and images get the `/my-portfolio` prefix automatically. Link to another post with `[Title](/writing/other-post)`; do not link to its `.md` source file.
+3. Run `pnpm dev` and visit `http://localhost:4321/writing`. Drafts appear here with a preview label. Markdown supports headings, lists, quotes, fenced code blocks, and images. MDX/JSX is not rendered.
+4. For an image, place it in `apps/web/public/images/` and write `![Descriptive alt text](/images/photo.jpg)`. Link to another post with `[Title](/writing/other-post)`; do not link to its `.md` source file.
 5. Set `draft: false`, run `pnpm predeploy`, then use the branch/PR workflow above. Production builds exclude drafts from article pages, the homepage, and the sitemap. The date controls ordering; future dates do not schedule publication.
 
 The title, date, and description are required. Reading time is estimated automatically. Published posts appear newest first, with the latest three on the homepage. You can rename or delete the starter draft; the site also builds with no published articles. Draft files committed to a public repository are still visible on GitHub.

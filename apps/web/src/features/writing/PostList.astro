@@ -1,8 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 
-import { link } from '@/shared/site'
-
 import PostMeta from './PostMeta.astro'
 
 interface Props {
@@ -17,7 +15,7 @@ const { posts } = Astro.props
       <PostMeta post={post} />
       <div>
         <h3>
-          <a href={link(`/writing/${post.id}`)}>{post.data.title}</a>
+          <a href={`/writing/${post.id}`}>{post.data.title}</a>
         </h3>
         <p class="muted">{post.data.description}</p>
       </div>

@@ -2,7 +2,6 @@ import { defineConfig } from 'astro/config'
 
 export default defineConfig({
   site: 'https://tsatsarisg.github.io',
-  base: '/my-portfolio',
   // Writes books.html rather than books/index.html, so addresses have no trailing slash.
   build: { format: 'file' },
   // Pages load on hover or press, before the tap finishes.

@@ -1,6 +1,6 @@
 ---
 import { profile } from '@/shared/profile'
-import { link, publicUrl } from '@/shared/site'
+import { publicUrl } from '@/shared/site'
 
 import { scriptJson } from './structured-data'
 
@@ -36,7 +36,9 @@ const url = publicUrl(path)
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f3" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111112" />
-<link rel="icon" href={link('/favicon.svg')} type="image/svg+xml" />
-<link rel="apple-touch-icon" href={link('/apple-touch-icon.png')} />
-<link rel="manifest" href={link('/manifest.json')} />
+{/* Google Search does not read SVG icons, so it gets the PNG. */}
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
 {structuredData && <script is:inline type="application/ld+json" set:html={scriptJson(structuredData)} />}

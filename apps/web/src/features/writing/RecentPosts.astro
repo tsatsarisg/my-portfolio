@@ -1,6 +1,5 @@
 ---
 import Section from '@/shared/Section.astro'
-import { link } from '@/shared/site'
 
 import PostList from './PostList.astro'
 import { getPosts } from './posts'
@@ -11,7 +10,7 @@ const posts = (await getPosts()).slice(0, 3)
 {posts.length > 0 && (
   <Section id="writing" title="Writing">
     <PostList posts={posts} />
-    <a class="button button-tinted pressable" href={link('/writing')}>
+    <a class="button button-tinted pressable" href="/writing">
       All writing
     </a>
   </Section>
