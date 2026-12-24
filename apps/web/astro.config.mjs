@@ -10,6 +10,14 @@ export default defineConfig({
   // Component styles add no specificity, so a rule is as strong as it looks.
   scopedStyleStrategy: 'where',
   devToolbar: { enabled: false },
+  // Astro adds the hashes of its own scripts and styles, and writes the policy into each built page.
+  security: {
+    csp: {
+      directives: ["default-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"],
+      // The tabs and highlighted code set custom properties in style attributes.
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+    },
+  },
   markdown: {
     shikiConfig: { themes: { light: 'min-light', dark: 'min-dark' }, defaultColor: false },
   },

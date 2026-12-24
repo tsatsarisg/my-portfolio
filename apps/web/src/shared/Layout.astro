@@ -26,7 +26,8 @@ const { path, tab, ...seo } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <Seo path={path} {...seo} />
     <script is:inline>
-      // Runs before the first paint, so a saved theme never flashes.
+      // Runs before the first paint, so a saved theme never flashes. Astro writes the content
+      // security policy after this script; moved below it, the script would need its own hash.
       try {
         const theme = localStorage.getItem('theme')
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
