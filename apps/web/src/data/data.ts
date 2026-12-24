@@ -224,7 +224,11 @@ export const roles: Role[] = [
     title: 'Founding Software Engineer',
     place: 'Tashita Software Security',
     period: 'May 2025 to present',
-    points: ['Building core backend infrastructure from the ground up for a cybersecurity SaaS startup.'],
+    points: [
+      'Design and build the core platform of a cybersecurity product from the ground up.',
+      'Own system design and delivery across backend, frontend and infrastructure.',
+      'Integrate AI into the product and set up CI/CD, deployment and monitoring.',
+    ],
   },
   {
     title: 'Software Engineer',
@@ -240,9 +244,9 @@ export const roles: Role[] = [
     place: 'Upstream',
     period: 'Apr 2022 to Oct 2024',
     points: [
-      'Owned features from architecture to deployment for a SaaS platform covering SMS campaigns, lead tracking, and event analytics.',
-      'Delivered API integrations, reporting dashboards, and visitor tracking for enterprise clients.',
-      'Introduced domain-driven design and test-driven development practices, and contributed to architecture reviews and code reviews.',
+      'Built and shipped features across the stack for GROW, Upstream’s mobile marketing automation platform. Delivered campaign creation workflows, SMS automation, lead management, third-party API integrations, and analytics dashboards.',
+      'Took features from technical investigation and solution design through implementation and production deployment. Contributed to architectural decisions and code reviews, with a focus on maintainable code and practical solutions.',
+      'Introduced domain-driven design and test-driven development practices.',
     ],
   },
   {

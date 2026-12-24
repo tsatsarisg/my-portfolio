@@ -14,10 +14,10 @@ const MUTED = '#b0b0b5'
 const svg = `
 <svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
   <rect width="${WIDTH}" height="${HEIGHT}" fill="${BG}"/>
-  <text x="90" y="230" font-size="88" font-weight="700" letter-spacing="-3" fill="${TEXT}">I design and build</text>
-  <text x="90" y="330" font-size="88" font-weight="700" letter-spacing="-3" fill="${TEXT}">software, end to end.</text>
+  <text x="90" y="230" font-size="76" font-weight="700" letter-spacing="-3" fill="${TEXT}">Software engineer, from</text>
+  <text x="90" y="318" font-size="76" font-weight="700" letter-spacing="-3" fill="${TEXT}">system design to production.</text>
   <text x="90" y="490" font-size="34" font-weight="600" fill="${PRIMARY}">George Tsatsaris</text>
-  <text x="90" y="538" font-size="28" fill="${MUTED}">Software engineer, Athens</text>
+  <text x="90" y="538" font-size="28" fill="${MUTED}">Athens, Greece</text>
 </svg>`
 
 const buf = await sharp(Buffer.from(svg)).png().toBuffer()
