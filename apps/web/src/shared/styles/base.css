@@ -1,0 +1,86 @@
+:root {
+  background: var(--page);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.47 system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Keeps focused controls and headings clear of the floating header. */
+  scroll-padding-block-start: 5rem;
+}
+/* On iPhone and iPad this follows the text size chosen in Settings; the default is the same 17px. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    font: -apple-system-body;
+    line-height: 1.47;
+  }
+}
+
+/* Moving between pages crossfades the content while the bars stay put. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 200ms;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+}
+h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

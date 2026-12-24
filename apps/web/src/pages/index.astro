@@ -1,152 +1,35 @@
 ---
-import PostList from '@/components/PostList.astro'
-import ProjectCard from '@/components/ProjectCard.astro'
-import { books, featuredProjects, otherProjects, roles } from '@/data/data'
-import Base from '@/layouts/Base.astro'
-import { BASE, getPosts, SITE_URL } from '@/lib/site'
+import BooksPreview from '@/features/books/BooksPreview.astro'
+import Contact from '@/features/contact/Contact.astro'
+import Experience from '@/features/experience/Experience.astro'
+import { currentRole } from '@/features/experience/roles'
+import Hero from '@/features/hero/Hero.astro'
+import Projects from '@/features/projects/Projects.astro'
+import { profilePage } from '@/features/seo/structured-data'
+import RecentPosts from '@/features/writing/RecentPosts.astro'
+import Layout from '@/shared/Layout.astro'
+import { profile } from '@/shared/profile'
+import { publicUrl } from '@/shared/site'
 
-const posts = (await getPosts()).slice(0, 3)
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'George Tsatsaris',
-    jobTitle: 'Founding Software Engineer',
-    url: SITE_URL,
-    sameAs: ['https://github.com/tsatsarisg', 'https://www.linkedin.com/in/tsatsarisg/'],
-    knowsAbout: [
-      'Node.js',
-      'TypeScript',
-      'React',
-      'Software Architecture',
-      'System Design',
-      'DevOps',
-      'AI Integration',
-      'API Development',
-      'Domain-Driven Design',
-    ],
-    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Athens University of Economics and Business (AUEB)' },
-    address: { '@type': 'PostalAddress', addressLocality: 'Athens', addressCountry: 'GR' },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'George Tsatsaris Portfolio',
-    url: SITE_URL,
-    description: 'Portfolio of George Tsatsaris, software engineer',
-    author: { '@type': 'Person', name: 'George Tsatsaris' },
-  },
-]
+const structuredData = profilePage({
+  name: profile.name,
+  jobTitle: currentRole.title,
+  employer: currentRole.place,
+  url: publicUrl('/'),
+  profiles: [profile.github, profile.linkedin],
+})
 ---
 
-<Base>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-
-  <section class="hero">
-    <h1>Software engineer, from system design to production.</h1>
-    <p>
-      I’m George, based in Athens. I build full-stack products and AI integrations, and run them with solid DevOps.
-      Currently founding software engineer at a cybersecurity startup.
-    </p>
-    <div class="actions">
-      <a class="button button-primary" href="#experience">
-        See my experience
-      </a>
-      <a class="button button-plain" href="#contact">
-        Get in touch
-      </a>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-    <ul class="card rows">
-      {roles.map((role) => (
-        <li class="row">
-          <p class="small muted">{role.period ?? 'Education'}</p>
-          <div>
-            <h3>{role.title}</h3>
-            <p>{role.place}</p>
-            {role.points && (
-              <ul class="points muted">
-                {role.points.map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <p class="section-intro">Products, AI agents and backend services I’ve designed and built.</p>
-    <div class="bento">
-      <ul class="featured">
-        {featuredProjects.map((project) => (
-          <ProjectCard project={project} />
-        ))}
-      </ul>
-      <ul class="others">
-        {otherProjects.map((project) => (
-          <ProjectCard project={project} />
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  {posts.length > 0 && (
-    <section id="writing">
-      <h2>Writing</h2>
-      <PostList posts={posts} />
-      <a class="button button-tinted section-more" href={`${BASE}/writing`}>
-        All writing
-      </a>
-    </section>
-  )}
-
-  <section id="books">
-    <h2>Books</h2>
-    <ul class="card rows books">
-      {books.slice(0, 3).map((book) => (
-        <li class="row">
-          <div>
-            <h3>{book.title}</h3>
-            <p>{book.author}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <a class="button button-tinted section-more" href={`${BASE}/books`}>
-      See all {books.length} books
-    </a>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p class="section-intro">
-      For engineering roles, architecture discussions, or a conversation about your next project.
-    </p>
-    <div class="actions contact-actions">
-      <a class="button button-primary" href="mailto:tsatsarisgiorgos@gmail.com">
-        tsatsarisgiorgos@gmail.com
-      </a>
-      <button class="button button-tinted copy-email" type="button" data-email="tsatsarisgiorgos@gmail.com" hidden>
-        Copy email
-      </button>
-      <a class="button button-tinted" href="https://github.com/tsatsarisg">
-        GitHub
-      </a>
-      <a class="button button-tinted" href="https://www.linkedin.com/in/tsatsarisg/">
-        LinkedIn
-      </a>
-    </div>
-    <p class="sr-only" role="status" id="copy-status"></p>
-  </section>
-</Base>
-
-<script>
-  import '@/scripts/copy-email'
-</script>
+<Layout
+  path="/"
+  title="George Tsatsaris | Software Engineer in Athens"
+  description="Software engineer in Athens, working across system design, full-stack development, DevOps and AI integration. Experience, projects and contact."
+  structuredData={structuredData}
+>
+  <Hero />
+  <Experience />
+  <Projects />
+  <RecentPosts />
+  <BooksPreview />
+  <Contact />
+</Layout>

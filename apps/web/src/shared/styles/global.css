@@ -1,0 +1,6 @@
+/* Only what several features share lives here; the rest sits with its component.
+   Component styles have no layer, so they win over these without extra specificity. */
+@layer base, components;
+@import './tokens.css' layer(base);
+@import './base.css' layer(base);
+@import './components.css' layer(components);

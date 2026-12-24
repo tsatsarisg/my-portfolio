@@ -1,27 +1,16 @@
 ---
-import { books } from '@/data/data'
-import Base from '@/layouts/Base.astro'
+import BookList from '@/features/books/BookList.astro'
+import { books } from '@/features/books/books'
+import Layout from '@/shared/Layout.astro'
+import PageTitle from '@/shared/PageTitle.astro'
 ---
 
-<Base
-  title="Books"
-  description="My reading in software design, architecture, and engineering practice."
+<Layout
   path="/books"
-  current="books"
+  title="Software Engineering Books | George Tsatsaris"
+  description={`The ${books.length} books on software design, architecture and engineering practice on George Tsatsaris’s reading list, with a short note on each.`}
+  tab="books"
 >
-  <div class="page-title">
-    <h1>Books</h1>
-    <p>My reading in software design, architecture, and engineering practice.</p>
-  </div>
-  <ul class="card rows books">
-    {books.map((book) => (
-      <li class="row">
-        <div>
-          <h2>{book.title}</h2>
-          <p>{book.author}</p>
-          <p class="muted">{book.description}</p>
-        </div>
-      </li>
-    ))}
-  </ul>
-</Base>
+  <PageTitle title="Books" intro="My reading in software design, architecture, and engineering practice." />
+  <BookList books={books} heading="h2" descriptions />
+</Layout>

@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends HTMLAttributes<'section'> {
+  id: string
+  title: string
+  intro?: string
+}
+const { id, title, intro, ...attributes } = Astro.props
+---
+
+<section id={id} {...attributes}>
+  <h2>{title}</h2>
+  {intro && <p class="intro">{intro}</p>}
+  <div class="body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  section {
+    --gap: clamp(4rem, 9vw, 7rem);
+    padding-block-start: var(--gap);
+    /* Tabs land on the heading, not on the space above it. */
+    scroll-margin-block-start: calc(1rem - var(--gap));
+  }
+  /* The hero already leaves room below itself. */
+  :global(.hero) + section {
+    --gap: 0rem;
+  }
+  .intro {
+    max-inline-size: 36em;
+    margin-block-start: 0.75rem;
+    margin-inline: var(--intro-margin, 0);
+    color: var(--muted);
+    font-size: 1.1875rem;
+  }
+  .body {
+    margin-block-start: clamp(1.25rem, 4vw, 2rem);
+  }
+</style>

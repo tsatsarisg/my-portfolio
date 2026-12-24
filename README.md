@@ -13,19 +13,25 @@ pnpm dev
 
 Open http://localhost:4321/my-portfolio/.
 
-| Command          | What it does                                |
-| ---------------- | ------------------------------------------- |
-| `pnpm build`     | Builds the static site into `apps/web/dist` |
-| `pnpm preview`   | Serves the built site                       |
-| `pnpm check`     | Build, typecheck, lint and format check     |
-| `pnpm format`    | Formats everything Oxfmt supports           |
-| `pnpm predeploy` | Dependency audits, then `pnpm check`        |
+| Command          | What it does                                     |
+| ---------------- | ------------------------------------------------ |
+| `pnpm build`     | Builds the static site into `apps/web/dist`      |
+| `pnpm preview`   | Serves the built site                            |
+| `pnpm check`     | Build, typecheck, lint, format check, unit tests |
+| `pnpm test:e2e`  | Browser and accessibility tests on Apple sizes   |
+| `pnpm format`    | Formats everything Oxfmt supports                |
+| `pnpm predeploy` | Dependency audits, then `pnpm check`             |
+
+The browser tests need their browsers once: `pnpm --filter @portfolio/web exec playwright install --only-shell webkit chromium`.
 
 ## Layout
 
-- `apps/web/src/pages`: the pages
-- `apps/web/src/data/data.ts`: projects, roles and books
-- `apps/web/src/styles/global.css`: design tokens and styles
+Each feature keeps its content, components, styles, browser code and unit tests together.
+
+- `apps/web/src/features/*`: one folder per feature, such as `projects` or `navigation`
+- `apps/web/src/shared`: what several features use, including the layout and design tokens
+- `apps/web/src/pages`: routes that only put features together
 - `apps/web/content/posts`: articles in Markdown
+- `apps/web/e2e`: browser tests
 
 See [PUBLISHING.md](./PUBLISHING.md) for writing articles and deploying.

@@ -5,7 +5,7 @@ import sharp from 'sharp'
 const WIDTH = 1200
 const HEIGHT = 630
 
-// Colours from the dark theme in src/styles/global.css
+// Colours from the dark theme in src/shared/styles/tokens.css
 const BG = '#111112'
 const PRIMARY = '#f5f5f7'
 const TEXT = '#f5f5f7'

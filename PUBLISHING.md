@@ -71,11 +71,14 @@ git push origin your-feature-branch
 
 | What to update              | Where                                                                                         |
 | --------------------------- | --------------------------------------------------------------------------------------------- |
-| Experience, projects, books | `apps/web/src/data/data.ts`                                                                   |
-| Page text                   | `apps/web/src/pages/`                                                                         |
-| Styles and colours          | `apps/web/src/styles/global.css`                                                              |
-| SEO metadata                | `apps/web/src/layouts/Base.astro`                                                             |
-| Structured data (JSON-LD)   | `apps/web/src/pages/index.astro`                                                              |
+| Experience                  | `apps/web/src/features/experience/roles.ts`                                                   |
+| Projects                    | `apps/web/src/features/projects/projects.ts`                                                  |
+| Books                       | `apps/web/src/features/books/books.ts`                                                        |
+| Email and profile links     | `apps/web/src/shared/profile.ts`                                                              |
+| Headline and intro          | `apps/web/src/features/hero/Hero.astro`                                                       |
+| Design tokens               | `apps/web/src/shared/styles/tokens.css`; each component holds its own styles                  |
+| SEO metadata                | `apps/web/src/features/seo/Seo.astro`; titles and descriptions are in `apps/web/src/pages/`   |
+| Structured data (JSON-LD)   | `apps/web/src/features/seo/structured-data.ts`                                                |
 | Articles                    | `apps/web/content/posts/*.md`, see below                                                      |
 | Sitemap                     | `apps/web/src/pages/sitemap.xml.ts`; published articles are included automatically            |
 | Favicon                     | `apps/web/public/favicon.svg`                                                                 |
@@ -111,7 +114,7 @@ The title, date, and description are required. Reading time is estimated automat
 
 ## Bookshelf
 
-Manage book titles, authors, and descriptions in `apps/web/src/data/data.ts`. The home page shows the first three, and the Books page lists them all.
+Manage book titles, authors, and descriptions in `apps/web/src/features/books/books.ts`. The home page shows the first three, and the Books page lists them all.
 
 ## Dependency security
 

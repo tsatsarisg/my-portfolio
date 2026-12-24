@@ -1,6 +1,11 @@
 ---
-import Base from '@/layouts/Base.astro'
-import { BASE, formatDate, getPosts, isoDate, readingMinutes } from '@/lib/site'
+import { blogPosting } from '@/features/seo/structured-data'
+import Article from '@/features/writing/Article.astro'
+import { isoDate } from '@/features/writing/format'
+import { getPosts } from '@/features/writing/posts'
+import Layout from '@/shared/Layout.astro'
+import { profile } from '@/shared/profile'
+import { publicUrl } from '@/shared/site'
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))
@@ -8,33 +13,19 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props
 const { title, description, date, draft } = post.data
-const html = (post.rendered?.html ?? '')
-  // Site links and public images need the GitHub Pages base path.
-  .replace(/(<(?:a|img)\b[^>]*?\s(?:href|src)=")\/(?!\/|my-portfolio(?:\/|"))/g, `$1${BASE}/`)
-  .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>')
-  .replace(/<\/table>/g, '</table></div>')
+const path = `/writing/${post.id}`
+const published = isoDate(date)
+const author = { name: profile.name, url: publicUrl('/') }
 ---
 
-<Base
-  title={title}
+<Layout
+  path={path}
+  title={`${title} | ${profile.name}`}
   description={description}
-  path={`/writing/${post.id}`}
-  current="writing"
-  published={isoDate(date)}
+  tab="writing"
+  published={published}
   noindex={draft}
+  structuredData={blogPosting({ title, description, published, url: publicUrl(path), author })}
 >
-  <article class="article">
-    {draft && <p class="card small">Draft preview. This article is left out of production builds.</p>}
-    <header class="page-title">
-      <h1>{title}</h1>
-      <p>{description}</p>
-      <p class="small muted">
-        <time datetime={isoDate(date)}>{formatDate(date)}</time>, {readingMinutes(post.body)} min read
-      </p>
-    </header>
-    <div class="prose" set:html={html} />
-    <a class="button button-tinted" href={`${BASE}/writing`}>
-      All writing
-    </a>
-  </article>
-</Base>
+  <Article post={post} />
+</Layout>

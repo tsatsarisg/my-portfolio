@@ -1,0 +1,52 @@
+---
+import Section from '@/shared/Section.astro'
+
+import ProjectCard from './ProjectCard.astro'
+import { featuredProjects, otherProjects } from './projects'
+---
+
+<Section id="projects" title="Projects" intro="Products, AI agents and backend services I’ve designed and built.">
+  <div class="bento">
+    <ul class="featured" role="list">
+      {featuredProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </ul>
+    <ul class="others" role="list">
+      {otherProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  /* Phones: each main project has its own card, and the rest share one. */
+  .bento,
+  .featured {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .others {
+    padding: 0.25rem 1.25rem;
+    border: 1px solid var(--card-edge);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+  /* Tablets and up: a bento grid that both lists join. */
+  @media (width >= 40rem) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .featured,
+    .others {
+      display: contents;
+    }
+  }
+  @media (width >= 64rem) {
+    .bento {
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+    }
+  }
+</style>

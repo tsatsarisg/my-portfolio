@@ -1,0 +1,42 @@
+---
+import { profile } from '@/shared/profile'
+import { link, publicUrl } from '@/shared/site'
+
+import { scriptJson } from './structured-data'
+
+interface Props {
+  path: string
+  title: string
+  description: string
+  published?: string
+  noindex?: boolean
+  structuredData?: object
+}
+const { path, title, description, published, noindex = false, structuredData } = Astro.props
+const url = publicUrl(path)
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={profile.name} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:type" content={published === undefined ? 'website' : 'article'} />
+{published && <meta property="article:published_time" content={published} />}
+<meta property="og:image" content={publicUrl('/og-image.png')} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${profile.name}. Software engineer, from system design to production.`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="google-site-verification" content="b02oG_Y0aXD0mQ8jmoJ3ss_QH5kcqKyOBaRQpigFM_A" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f3" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111112" />
+<link rel="icon" href={link('/favicon.svg')} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={link('/apple-touch-icon.png')} />
+<link rel="manifest" href={link('/manifest.json')} />
+{structuredData && <script is:inline type="application/ld+json" set:html={scriptJson(structuredData)} />}

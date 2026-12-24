@@ -1,17 +1,16 @@
 import type { APIRoute } from 'astro'
 
-import { getPosts, isoDate, SITE_URL } from '@/lib/site'
+import { sitemapXml } from '@/features/seo/sitemap'
+import { isoDate } from '@/features/writing/format'
+import { getPosts } from '@/features/writing/posts'
+import { publicUrl } from '@/shared/site'
 
 export const GET: APIRoute = async () => {
   const posts = (await getPosts()).filter((post) => !post.data.draft)
-  const urls = [
-    ...['', '/books', '/writing'].map((path) => `<url><loc>${SITE_URL}${path}</loc></url>`),
-    ...posts.map(
-      (post) => `<url><loc>${SITE_URL}/writing/${post.id}</loc><lastmod>${isoDate(post.data.date)}</lastmod></url>`,
-    ),
-  ]
-  return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
-    { headers: { 'Content-Type': 'application/xml' } },
-  )
+  const pages = posts.length > 0 ? ['/', '/books', '/writing'] : ['/', '/books']
+  const xml = sitemapXml([
+    ...pages.map((path) => ({ url: publicUrl(path) })),
+    ...posts.map((post) => ({ url: publicUrl(`/writing/${post.id}`), lastModified: isoDate(post.data.date) })),
+  ])
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml' } })
 }

@@ -1,0 +1,93 @@
+/* Neutral greys on the glass, type, corner and motion system.
+   Glass is only for what floats: the header and the phone tab bar. Content sits on solid cards. */
+:root {
+  color-scheme: light dark;
+  /* For the one card that stands out by taking the other scheme. */
+  --opposite-scheme: dark;
+  --page: light-dark(#f2f2f3, #111112);
+  --surface: light-dark(#ffffff, #1f1f21);
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#5c5c61, #b0b0b5);
+  --line: light-dark(#dcdce0, #3a3a3e);
+  --field-border: light-dark(#85858b, #7c7c83);
+  --tint: light-dark(rgb(29 29 31 / 7%), rgb(245 245 247 / 11%));
+  --tint-hover: light-dark(rgb(29 29 31 / 12%), rgb(245 245 247 / 18%));
+  --action-hover: light-dark(#3a3a3d, #d9d9de);
+  /* Invisible normally; forced colours and high contrast draw it. */
+  --card-edge: transparent;
+
+  --glass-fill: light-dark(rgb(255 255 255 / 78%), rgb(38 38 41 / 76%));
+  --glass-edge: light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 12%));
+  --glass-highlight: light-dark(rgb(255 255 255 / 95%), rgb(255 255 255 / 18%));
+  --glass-lens: light-dark(rgb(29 29 31 / 8%), rgb(255 255 255 / 13%));
+  --glass-shadow: light-dark(rgb(29 29 31 / 18%), rgb(0 0 0 / 55%));
+  --glass-blur: blur(20px) saturate(180%);
+  --shadow-float:
+    inset 0 1px 0 var(--glass-highlight), 0 12px 32px -10px var(--glass-shadow), 0 2px 8px -2px var(--glass-shadow);
+
+  --radius-card: 28px;
+  --radius-field: 16px;
+
+  --ease-out: cubic-bezier(0, 0.55, 0.45, 1);
+  /* A damped spring with about 4% overshoot. */
+  --ease-spring: linear(
+    0,
+    0.054,
+    0.18,
+    0.337,
+    0.497,
+    0.642,
+    0.764,
+    0.861,
+    0.932,
+    0.981,
+    1.013,
+    1.03,
+    1.037,
+    1.038,
+    1.035,
+    1.029,
+    1.023,
+    1.017,
+    1.012,
+    1.008,
+    1.004,
+    1.002,
+    1,
+    0.999,
+    1
+  );
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --opposite-scheme: light;
+  }
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --opposite-scheme: dark;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --opposite-scheme: light;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-fill: var(--surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --glass-fill: var(--surface);
+    --glass-edge: var(--line);
+    --glass-blur: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--ink);
+    --line: var(--field-border);
+    --card-edge: var(--field-border);
+  }
+}

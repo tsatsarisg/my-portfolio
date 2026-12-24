@@ -1,0 +1,54 @@
+---
+import Icon from '@/shared/Icon.astro'
+---
+
+<button class="theme-toggle pressable" type="button" aria-label="Switch between light and dark">
+  <Icon name="sun" />
+  <Icon name="moon" />
+</button>
+
+<script>
+  import './theme'
+</script>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--tint);
+      }
+    }
+    /* It cannot work without JavaScript. */
+    @media (scripting: none) {
+      visibility: hidden;
+    }
+  }
+  .theme-toggle :global(.icon-moon) {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .theme-toggle :global(.icon-sun) {
+      display: none;
+    }
+    .theme-toggle :global(.icon-moon) {
+      display: block;
+    }
+  }
+  :global([data-theme='light'] .icon-sun),
+  :global([data-theme='dark'] .icon-moon) {
+    display: block;
+  }
+  :global([data-theme='light'] .icon-moon),
+  :global([data-theme='dark'] .icon-sun) {
+    display: none;
+  }
+</style>

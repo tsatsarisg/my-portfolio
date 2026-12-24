@@ -13,7 +13,8 @@
       "error",
       {
         "ignoreVoid": false,
-        "checkThenables": true
+        "checkThenables": true,
+        "allowForKnownSafeCalls": [{ "from": "package", "name": "test", "package": "node:test" }]
       }
     ],
     "typescript/no-misused-promises": "error",

@@ -7,6 +7,8 @@ export default defineConfig({
   build: { format: 'file' },
   // Pages load on hover or press, before the tap finishes.
   prefetch: { prefetchAll: true },
+  // Component styles add no specificity, so a rule is as strong as it looks.
+  scopedStyleStrategy: 'where',
   devToolbar: { enabled: false },
   markdown: {
     shikiConfig: { themes: { light: 'min-light', dark: 'min-dark' }, defaultColor: false },
