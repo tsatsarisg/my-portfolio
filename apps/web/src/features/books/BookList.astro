@@ -1,0 +1,22 @@
+---
+import type { books as allBooks } from './books'
+
+interface Props {
+  books: typeof allBooks
+  heading: 'h2' | 'h3'
+  descriptions?: boolean
+}
+const { books, heading: Heading, descriptions = false } = Astro.props
+---
+
+<ul class="card rows" role="list">
+  {books.map(({ title, author, description }) => (
+    <li class="row">
+      <div>
+        <Heading>{title}</Heading>
+        <p>{author}</p>
+        {descriptions && <p class="muted">{description}</p>}
+      </div>
+    </li>
+  ))}
+</ul>

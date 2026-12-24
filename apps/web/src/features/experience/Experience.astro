@@ -1,0 +1,34 @@
+---
+import Section from '@/shared/Section.astro'
+
+import { roles } from './roles'
+---
+
+<Section id="experience" title="Experience">
+  <ul class="card rows" role="list">
+    {roles.map(({ title, place, period = 'Education', points = [] }) => (
+      <li class="row">
+        <p class="small muted">{period}</p>
+        <div>
+          <h3>{title}</h3>
+          <p>{place}</p>
+          {points.length > 0 && (
+            <ul class="points muted" role="list">
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .points {
+    display: grid;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+  }
+</style>

@@ -1,0 +1,203 @@
+---
+import { getPosts } from '@/features/writing/posts'
+import Icon from '@/shared/Icon.astro'
+import { profile } from '@/shared/profile'
+
+import type { TabId } from './tabs'
+import { mainTabs } from './tabs'
+import ThemeToggle from './ThemeToggle.astro'
+
+interface Props {
+  home: boolean
+  current: TabId | undefined
+}
+const { current, home } = Astro.props
+const tabs = mainTabs((await getPosts()).length > 0)
+const selected = tabs.findIndex(({ id }) => id === current)
+const homePath = home ? '' : '/'
+---
+
+<header>
+  <div class="bar">
+    <a class="brand" href={home ? '#top' : homePath}>
+      {profile.name}
+    </a>
+    {/* One list: inside the bar on wide screens, a floating tab bar on phones. */}
+    <nav
+      class="tabs"
+      aria-label="Main"
+      style={`--tabs:${tabs.length};--selected:${Math.max(selected, 0)}`}
+      data-active={selected >= 0 ? '' : undefined}
+    >
+      {tabs.map(({ id, label }) => (
+        <a class="pressable" href={`${homePath}#${id}`} aria-current={id === current ? 'true' : undefined}>
+          <Icon name={id} />
+          {label}
+        </a>
+      ))}
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<script>
+  import './section-lens'
+</script>
+
+<style>
+  /* The glass is on ::before: a backdrop filter on the bar itself would trap the
+     phone tab bar, which is fixed to the screen, inside the header.
+     Do not give the header a view-transition-name: it cuts the glass off from the page, so nothing blurs. */
+  header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+    padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) 0 max(0.75rem, env(safe-area-inset-left));
+
+    @media print {
+      display: none;
+    }
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-inline-size: 72rem;
+    min-block-size: 3.5rem;
+    margin-inline: auto;
+    /* The bar is 1rem wider than the page on each side, so the name lines up with the text below. */
+    padding: 0.3rem 0.375rem 0.3rem 1rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border: 1px solid var(--glass-edge);
+      border-radius: 999px;
+      background: var(--glass-fill);
+      box-shadow: var(--shadow-float);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+    }
+    /* Inside the pill, a ring outside the control would spill over the edge. */
+    & :focus-visible {
+      outline-offset: -3px;
+    }
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Tabs share equal widths, so the lens moves by whole steps. */
+  .tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: var(--inset, 0px);
+      inset-inline-start: var(--inset, 0px);
+      inline-size: calc((100% - 2 * var(--inset, 0px)) / var(--tabs));
+      border-radius: 999px;
+      background: var(--glass-lens);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      display: none;
+      opacity: 0;
+      translate: calc(var(--selected) * 100%) 0;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          translate 400ms var(--ease-out),
+          opacity 140ms ease-out,
+          display 140ms allow-discrete;
+      }
+    }
+    /* Coming back from display: none, the lens fades in where it belongs instead of sliding there. */
+    &[data-active]::before {
+      display: block;
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+    & a {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-block-size: 2.75rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      /* Only the selected tab has a shape behind it, so hovering cannot look like a second selection. */
+      &[aria-current] {
+        color: var(--ink);
+      }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--ink);
+        }
+      }
+      @media (forced-colors: active) {
+        &[aria-current] {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+  @media (width >= 48rem) {
+    .tabs {
+      margin-inline-start: auto;
+      grid-template-columns: repeat(var(--tabs), 6.75rem);
+    }
+    .tabs :global(svg) {
+      display: none;
+    }
+  }
+  @media (width < 48rem) {
+    .tabs {
+      --inset: 5px;
+      position: fixed;
+      inset-inline: 0.75rem;
+      inset-block-end: max(1rem, env(safe-area-inset-bottom));
+      max-inline-size: 27rem;
+      margin-inline: auto;
+      padding: var(--inset);
+      border: 1px solid var(--glass-edge);
+      border-radius: 999px;
+      background: var(--glass-fill);
+      box-shadow: var(--shadow-float);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+    }
+    .tabs a {
+      align-content: center;
+      gap: 2px;
+      min-block-size: 3.25rem;
+      /* Fixed, as in Apple’s tab bars: the labels have no room to grow. */
+      font-size: 11px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    /* Leaves room for the tab bar, under the page and below a focused control. */
+    :global(:root) {
+      --tab-bar-space: calc(6rem + env(safe-area-inset-bottom));
+      scroll-padding-block-end: var(--tab-bar-space);
+    }
+    :global(body) {
+      padding-block-end: var(--tab-bar-space);
+    }
+  }
+</style>

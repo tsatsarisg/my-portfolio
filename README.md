@@ -1,47 +1,41 @@
-# George Tsatsaris — Portfolio
+# George Tsatsaris: portfolio
 
-Personal portfolio site built with Next.js 16, deployed to GitHub Pages.
+Personal site built with Astro and deployed to GitHub Pages: https://tsatsarisg.github.io
 
-**Live site:** https://tsatsarisg.github.io/my-portfolio
+## Run it
 
-## Stack
-
-- **Framework:** Next.js 16 (App Router, static export)
-- **Styling:** Tailwind CSS v4
-- **Language:** TypeScript
-- **Package manager:** pnpm
-- **Deployment:** GitHub Pages via GitHub Actions
-
-## Local development
+Needs Node 26 (`.nvmrc`) and pnpm 12, which switches itself to the version pinned in `package.json`.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [http://localhost:3000/my-portfolio](http://localhost:3000/my-portfolio).
+Open http://localhost:4321/.
 
-## Scripts
+| Command          | What it does                                     |
+| ---------------- | ------------------------------------------------ |
+| `pnpm build`     | Builds the static site into `apps/web/dist`      |
+| `pnpm preview`   | Serves the built site                            |
+| `pnpm check`     | Build, typecheck, lint, format check, unit tests |
+| `pnpm test:e2e`  | Browser and accessibility tests on Apple sizes   |
+| `pnpm format`    | Formats everything Oxfmt supports                |
+| `pnpm predeploy` | Dependency audits, then `pnpm check`             |
 
-| Script | Description |
-|--------|-------------|
-| `pnpm dev` | Start dev server |
-| `pnpm build` | Build static export to `./out` |
-| `pnpm lint` | Run ESLint |
-| `pnpm type-check` | Run TypeScript check |
-| `pnpm predeploy` | Run lint + type-check + build locally |
+The browser tests need their browsers once: `pnpm --filter @portfolio/web exec playwright install --only-shell webkit chromium`.
 
-## CI/CD
+## Layout
 
-| Trigger | Workflow | What it does |
-|---------|----------|--------------|
-| Pull request → `main` | `ci.yml` | Lint, type-check, build |
-| Push to `main` | `deploy.yml` | Lint, type-check, build, deploy to GitHub Pages |
+Each feature keeps its content, components, styles, browser code and unit tests together.
 
-See [PUBLISHING.md](./PUBLISHING.md) for the full publishing workflow.
+- `apps/web/src/features/*`: one folder per feature, such as `projects` or `navigation`
+- `apps/web/src/shared`: what several features use, including the layout and design tokens
+- `apps/web/src/pages`: routes that only put features together
+- `apps/web/content/posts`: articles in Markdown
+- `apps/web/e2e`: browser tests
 
-## One-time GitHub setup
+See [PUBLISHING.md](./PUBLISHING.md) for writing articles and deploying.
 
-Before the deploy workflow works, set Pages source to GitHub Actions:
+## License
 
-> Repository → Settings → Pages → Build and deployment → Source → **GitHub Actions**
+All rights reserved. This repository is public so that people can read it. Employers and clients may run it locally to evaluate my work; any other use or copying needs my permission. See [LICENSE](./LICENSE).

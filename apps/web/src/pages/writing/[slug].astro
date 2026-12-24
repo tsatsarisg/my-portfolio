@@ -1,0 +1,31 @@
+---
+import { blogPosting } from '@/features/seo/structured-data'
+import Article from '@/features/writing/Article.astro'
+import { isoDate } from '@/features/writing/format'
+import { getPosts } from '@/features/writing/posts'
+import Layout from '@/shared/Layout.astro'
+import { profile } from '@/shared/profile'
+import { publicUrl } from '@/shared/site'
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))
+}
+
+const { post } = Astro.props
+const { title, description, date, draft } = post.data
+const path = `/writing/${post.id}`
+const published = isoDate(date)
+const author = { name: profile.name, url: publicUrl('/') }
+---
+
+<Layout
+  path={path}
+  title={`${title} | ${profile.name}`}
+  description={description}
+  tab="writing"
+  published={published}
+  noindex={draft}
+  structuredData={blogPosting({ title, description, published, url: publicUrl(path), author })}
+>
+  <Article post={post} />
+</Layout>

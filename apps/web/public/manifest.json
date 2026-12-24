@@ -1,0 +1,13 @@
+{
+  "name": "George Tsatsaris Portfolio",
+  "short_name": "GT Portfolio",
+  "description": "Portfolio of George Tsatsaris, software engineer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111112",
+  "theme_color": "#111112",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

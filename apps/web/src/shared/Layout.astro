@@ -1,0 +1,79 @@
+---
+import Header from '@/features/navigation/Header.astro'
+import type { TabId } from '@/features/navigation/tabs'
+import Seo from '@/features/seo/Seo.astro'
+
+import { profile } from './profile'
+
+import './styles/global.css'
+
+interface Props {
+  path: string
+  title: string
+  description: string
+  tab?: TabId
+  published?: string
+  noindex?: boolean
+  structuredData?: object
+}
+const { path, tab, ...seo } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <Seo path={path} {...seo} />
+    <script is:inline>
+      // Runs before the first paint, so a saved theme never flashes. Astro writes the content
+      // security policy after this script; moved below it, the script would need its own hash.
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="button skip-link" href="#main-content">
+      Skip to main content
+    </a>
+    <Header current={tab} home={path === '/'} />
+    <main id="main-content" class="shell" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="shell">
+      <p>
+        © {new Date().getFullYear()} {profile.name}
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    inset: 0.75rem auto auto 0.75rem;
+    z-index: 4;
+    background: var(--surface);
+    box-shadow: var(--shadow-float);
+
+    &:not(:focus) {
+      clip-path: inset(50%);
+    }
+  }
+  main {
+    min-block-size: 70vh;
+    padding-block-end: clamp(4rem, 9vw, 7rem);
+
+    &:focus {
+      outline: none;
+    }
+  }
+  footer {
+    padding-block: 1.5rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+</style>

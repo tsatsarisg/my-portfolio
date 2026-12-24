@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+import PostMeta from './PostMeta.astro'
+
+interface Props {
+  posts: CollectionEntry<'posts'>[]
+}
+const { posts } = Astro.props
+---
+
+<ul class="card rows" role="list">
+  {posts.map((post) => (
+    <li class="row">
+      <PostMeta post={post} />
+      <div>
+        <h3>
+          <a href={`/writing/${post.id}`}>{post.data.title}</a>
+        </h3>
+        <p class="muted">{post.data.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,22 @@
+---
+import PostList from '@/features/writing/PostList.astro'
+import { getPosts } from '@/features/writing/posts'
+import Layout from '@/shared/Layout.astro'
+import PageTitle from '@/shared/PageTitle.astro'
+
+const posts = await getPosts()
+const description = 'Thoughts on software, things I’m learning, and everything in between.'
+---
+
+{/* Search engines treat an empty page as low quality, so it is left out until there is an article. */}
+<Layout
+  path="/writing"
+  title="Writing | George Tsatsaris"
+  description={description}
+  tab="writing"
+  noindex={posts.length === 0}
+>
+  <PageTitle title="Writing" intro={description} />
+  <h2 class="sr-only">Articles</h2>
+  {posts.length > 0 ? <PostList posts={posts} /> : <p class="card">No articles yet. Check back soon.</p>}
+</Layout>

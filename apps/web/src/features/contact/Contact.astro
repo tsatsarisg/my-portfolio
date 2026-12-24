@@ -1,0 +1,42 @@
+---
+import { profile } from '@/shared/profile'
+import Section from '@/shared/Section.astro'
+---
+
+<Section
+  id="contact"
+  title="Contact"
+  intro="For engineering roles, architecture discussions, or a conversation about your next project."
+  class="contact"
+>
+  <div class="actions">
+    <a class="button button-primary pressable" href={`mailto:${profile.email}`}>
+      {profile.email}
+    </a>
+    <a class="button button-tinted pressable" href={profile.github} rel="me">
+      GitHub
+    </a>
+    <a class="button button-tinted pressable" href={profile.linkedin} rel="me">
+      LinkedIn
+    </a>
+  </div>
+</Section>
+
+<style>
+  .contact {
+    --intro-margin: auto;
+    text-align: center;
+  }
+  .actions {
+    justify-content: center;
+  }
+  @media (width < 40rem) {
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .button-primary {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

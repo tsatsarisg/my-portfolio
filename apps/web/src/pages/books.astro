@@ -1,0 +1,16 @@
+---
+import BookList from '@/features/books/BookList.astro'
+import { books } from '@/features/books/books'
+import Layout from '@/shared/Layout.astro'
+import PageTitle from '@/shared/PageTitle.astro'
+---
+
+<Layout
+  path="/books"
+  title="Software Engineering Books | George Tsatsaris"
+  description={`The ${books.length} books on software design, architecture and engineering practice on George Tsatsaris’s reading list, with a short note on each.`}
+  tab="books"
+>
+  <PageTitle title="Books" intro="My reading in software design, architecture, and engineering practice." />
+  <BookList books={books} heading="h2" descriptions />
+</Layout>

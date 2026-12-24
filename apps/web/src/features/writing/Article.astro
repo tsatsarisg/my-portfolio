@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+import PageTitle from '@/shared/PageTitle.astro'
+
+import { articleHtml } from './article-html'
+import PostMeta from './PostMeta.astro'
+
+import './prose.css'
+
+interface Props {
+  post: CollectionEntry<'posts'>
+}
+const { post } = Astro.props
+const html = articleHtml(post.rendered?.html ?? '')
+---
+
+<article>
+  <PageTitle title={post.data.title} intro={post.data.description}>
+    <PostMeta post={post} />
+  </PageTitle>
+  <div class="prose" set:html={html} />
+  <a class="button button-tinted pressable" href="/writing">
+    All writing
+  </a>
+</article>
+
+<style>
+  article {
+    max-inline-size: 44rem;
+    margin-inline: auto;
+  }
+  .button {
+    margin-block-start: 3rem;
+  }
+</style>

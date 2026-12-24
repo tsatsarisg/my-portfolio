@@ -1,36 +1,19 @@
-# Node modules
+# Dependencies
 node_modules/
 
-# Build output
+# Generated
 dist/
-out/
+.astro/
+*.tsbuildinfo
+test-results/
+playwright-report/
 
-# Next.js
-.next/
-
-# Vite cache
-.vite/
+# Secrets
+.env*
+!.env.example
 
 # Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+*.log
 
-# System files
+# macOS
 .DS_Store
-Thumbs.db
-
-# IDE files
-.vscode/
-.idea/
-
-# Environment variables
-.env
-.env.*.local
-
-# TypeScript cache
-*.tsbuildinfo
-
-# Optional: coverage directory for test tools
-coverage/

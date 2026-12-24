@@ -1,0 +1,35 @@
+---
+import BooksPreview from '@/features/books/BooksPreview.astro'
+import Contact from '@/features/contact/Contact.astro'
+import Experience from '@/features/experience/Experience.astro'
+import { currentRole } from '@/features/experience/roles'
+import Hero from '@/features/hero/Hero.astro'
+import Projects from '@/features/projects/Projects.astro'
+import { profilePage } from '@/features/seo/structured-data'
+import RecentPosts from '@/features/writing/RecentPosts.astro'
+import Layout from '@/shared/Layout.astro'
+import { profile } from '@/shared/profile'
+import { publicUrl } from '@/shared/site'
+
+const structuredData = profilePage({
+  name: profile.name,
+  jobTitle: currentRole.title,
+  employer: currentRole.place,
+  url: publicUrl('/'),
+  profiles: [profile.github, profile.linkedin],
+})
+---
+
+<Layout
+  path="/"
+  title="George Tsatsaris | Software Engineer in Athens"
+  description="Software engineer in Athens, working across system design, full-stack development, DevOps and AI integration. Experience, projects and contact."
+  structuredData={structuredData}
+>
+  <Hero />
+  <Experience />
+  <Projects />
+  <RecentPosts />
+  <BooksPreview />
+  <Contact />
+</Layout>

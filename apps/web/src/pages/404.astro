@@ -1,0 +1,20 @@
+---
+import Layout from '@/shared/Layout.astro'
+import PageTitle from '@/shared/PageTitle.astro'
+---
+
+<Layout path="/404" title="Page not found | George Tsatsaris" description="This page does not exist." noindex>
+  <PageTitle title="Page not found" intro="This address doesn’t lead anywhere. It may have moved.">
+    <div class="actions">
+      <a class="button button-primary pressable" href="/">
+        Go to the home page
+      </a>
+    </div>
+  </PageTitle>
+</Layout>
+
+<style>
+  .actions {
+    margin-block-start: 1rem;
+  }
+</style>
