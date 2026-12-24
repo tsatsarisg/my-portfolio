@@ -1,0 +1,52 @@
+---
+import { BASE, getPosts } from '@/lib/site'
+
+import Icon from './Icon.astro'
+
+interface Props {
+  home: boolean
+  current?: 'writing' | 'books' | undefined
+}
+const { current, home } = Astro.props
+const hasPosts = (await getPosts()).length > 0
+
+// Every tab is a home page section, with the same name and in the same order.
+const tabs = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  ...(hasPosts ? [{ id: 'writing', label: 'Writing' } as const] : []),
+  { id: 'books', label: 'Books' },
+  { id: 'contact', label: 'Contact' },
+] as const
+const selected = tabs.findIndex((tab) => tab.id === current)
+---
+
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href={home ? '#top' : `${BASE}/`}>
+      George Tsatsaris
+    </a>
+    {/* One list: inside the bar on wide screens, a floating tab bar on phones. */}
+    <nav
+      class="tabs"
+      aria-label="Main"
+      style={`--tabs:${tabs.length};--selected:${Math.max(selected, 0)}`}
+      data-active={selected >= 0 ? '' : undefined}
+    >
+      {tabs.map((tab, index) => (
+        <a href={home ? `#${tab.id}` : `${BASE}/#${tab.id}`} aria-current={index === selected ? 'page' : undefined}>
+          <Icon name={tab.id} />
+          {tab.label}
+        </a>
+      ))}
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <Icon name="sun" />
+      <Icon name="moon" />
+    </button>
+  </div>
+</header>
+
+<script>
+  import '@/scripts/header'
+</script>

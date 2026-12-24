@@ -1,75 +1,54 @@
-# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-
-# IMPORTANT: Before this workflow can deploy, you must configure GitHub Pages to use
-# the "GitHub Actions" source in your repository settings:
-# Settings → Pages → Build and deployment → Source → GitHub Actions
-
 name: Deploy to GitHub Pages
 
+# Needs Settings > Pages > Build and deployment > Source set to "GitHub Actions".
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  checks:
-    name: Lint, Type Check, Build & Upload Artifact
-    runs-on: ubuntu-latest
-
+  build:
+    name: Check, build and upload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          node-version: '22'
-          cache: 'pnpm'
-
-      - name: Install dependencies
+          persist-credentials: false
+      # Installs Node from .nvmrc and the pnpm version pinned in package.json.
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+        with:
+          node-version-file: .nvmrc
+          install: false
+          cache: true
+      - name: Install pinned dependencies
         run: pnpm install --frozen-lockfile
-
       - name: Audit dependencies
         run: pnpm audit
-
       - name: Verify registry signatures
         run: pnpm audit signatures
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Type check
-        run: pnpm exec tsc --noEmit
-
-      - name: Build
-        run: pnpm build
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - run: pnpm check
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: './out'
+          path: apps/web/dist
 
   deploy:
-    name: Deploy to GitHub Pages
-    needs: checks
-    runs-on: ubuntu-latest
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

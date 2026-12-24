@@ -1,3 +1,8 @@
+packages:
+  - apps/*
+
+engineStrict: true
+
 # https://pnpm.io/supply-chain-security
 # pnpm 11+ reads install settings here, not in .npmrc.
 
@@ -13,7 +18,6 @@ ignoreScripts: true
 strictDepBuilds: true
 allowBuilds:
   sharp: false
-  unrs-resolver: false
 sideEffectsCache: false
 
 # Quarantine new releases for seven days; fail rather than falling back to
@@ -40,3 +44,9 @@ verifyDepsBeforeRun: error
 # Report all known vulnerabilities; no advisory exclusions.
 audit:
   level: low
+
+# Patched versions for SVGO's selector libraries (css-what and domutils advisories).
+# SVGO comes with Astro, and this site does not use it. Remove once SVGO updates.
+overrides:
+  'svgo>css-select': 7.0.0
+  'svgo>css-what': 8.1.0

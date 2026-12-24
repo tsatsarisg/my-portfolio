@@ -6,12 +6,12 @@ How to develop, ship changes, and deploy this portfolio to GitHub Pages.
 
 ## One-time setup (do this once per machine)
 
-Install Node.js (CI uses Node 22) and pnpm using the [current installation guide](https://pnpm.io/installation). pnpm's standalone installer is the recommended path here; Corepack is not required. The npm-based installer requires Node.js 22.13 or newer.
+Install Node.js 26 (the version in `.nvmrc`) and pnpm using the [current installation guide](https://pnpm.io/installation).
 
 ```bash
 git clone https://github.com/tsatsarisg/my-portfolio.git
 cd my-portfolio
-pnpm --version # should match the packageManager pin: 12.4.1
+pnpm --version # should match the packageManager pin in package.json
 pnpm install --frozen-lockfile
 ```
 
@@ -27,14 +27,14 @@ pnpm install --frozen-lockfile
 
 ```bash
 pnpm dev
-# edit files, preview at http://localhost:3000/my-portfolio
+# edit files, preview at http://localhost:4321/my-portfolio/
 ```
 
 ### 2. Run pre-checks before pushing
 
 ```bash
 pnpm predeploy
-# runs: vulnerability audit → registry signatures → lint → type-check → build
+# runs: vulnerability audit → registry signatures → build → typecheck → lint → format check
 # if anything fails, fix it before continuing
 ```
 
@@ -49,7 +49,7 @@ git push origin your-feature-branch
 
 ### 4. Open a pull request → main
 
-- GitHub Actions runs `ci.yml` automatically (audits + lint + type-check + build)
+- GitHub Actions runs `ci.yml` automatically (audits + build + typecheck + lint + format)
 - PR is safe to merge only after the CI check goes green
 
 ### 5. Merge the PR
@@ -69,29 +69,30 @@ git push origin your-feature-branch
 
 ## Updating content
 
-| What to update | Where |
-|----------------|-------|
-| Skills, experience, projects | `src/sections/` |
-| Books data | `src/data/data.ts` |
-| SEO metadata | `src/app/layout.tsx` |
-| Structured data (JSON-LD) | `src/app/page.tsx` |
-| Articles | `content/posts/*.md` — see below |
-| Sitemap | `src/app/sitemap.ts` — published articles are included automatically |
-| Favicon | `public/favicon.svg` |
-| OG social image | `public/og-image.png` (1200×630 px) |
+| What to update              | Where                                                                                         |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| Experience, projects, books | `apps/web/src/data/data.ts`                                                                   |
+| Page text                   | `apps/web/src/pages/`                                                                         |
+| Styles and colours          | `apps/web/src/styles/global.css`                                                              |
+| SEO metadata                | `apps/web/src/layouts/Base.astro`                                                             |
+| Structured data (JSON-LD)   | `apps/web/src/pages/index.astro`                                                              |
+| Articles                    | `apps/web/content/posts/*.md`, see below                                                      |
+| Sitemap                     | `apps/web/src/pages/sitemap.xml.ts`; published articles are included automatically            |
+| Favicon                     | `apps/web/public/favicon.svg`                                                                 |
+| Social image and touch icon | Edit `apps/web/scripts/generate-og-image.mjs`, then run `pnpm --filter @portfolio/web assets` |
 
 ---
 
 ## Writing articles
 
-1. Copy `content/posts/my-first-article.md` to a new `.md` file in the same folder. Use lowercase words separated by hyphens, such as `learning-to-slow-down.md`. The filename becomes `/my-portfolio/writing/learning-to-slow-down`.
+1. Copy `apps/web/content/posts/my-first-article.md` to a new `.md` file in the same folder. Use lowercase words separated by hyphens, such as `learning-to-slow-down.md`. The filename becomes `/my-portfolio/writing/learning-to-slow-down`.
 2. Set the header fields and write the article below the closing `---`:
 
 ```md
 ---
-title: "Learning to slow down"
-date: "2026-09-12"
-description: "A short summary for the article list and social previews."
+title: 'Learning to slow down'
+date: '2026-09-12'
+description: 'A short summary for the article list and social previews.'
 draft: true
 ---
 
@@ -99,22 +100,22 @@ Your opening paragraph.
 
 ## A heading
 
-More thoughts, with **bold**, *italics*, and [links](https://example.com).
+More thoughts, with **bold**, _italics_, and [links](https://example.com).
 ```
 
-3. Run `pnpm dev` and visit `http://localhost:3000/my-portfolio/writing`. Drafts appear here with a preview label. Markdown supports headings, lists, quotes, fenced code blocks, and images. Raw HTML and MDX/JSX are not rendered.
-4. For an image, place it in `public/images/` and write `![Descriptive alt text](/images/photo.jpg)`. Root-relative links and images get the `/my-portfolio` prefix automatically. Link to another post with `[Title](/writing/other-post)`; do not link to its `.md` source file.
+3. Run `pnpm dev` and visit `http://localhost:4321/my-portfolio/writing`. Drafts appear here with a preview label. Markdown supports headings, lists, quotes, fenced code blocks, and images. MDX/JSX is not rendered.
+4. For an image, place it in `apps/web/public/images/` and write `![Descriptive alt text](/images/photo.jpg)`. Root-relative links and images get the `/my-portfolio` prefix automatically. Link to another post with `[Title](/writing/other-post)`; do not link to its `.md` source file.
 5. Set `draft: false`, run `pnpm predeploy`, then use the branch/PR workflow above. Production builds exclude drafts from article pages, the homepage, and the sitemap. The date controls ordering; future dates do not schedule publication.
 
 The title, date, and description are required. Reading time is estimated automatically. Published posts appear newest first, with the latest three on the homepage. You can rename or delete the starter draft; the site also builds with no published articles. Draft files committed to a public repository are still visible on GitHub.
 
 ## Bookshelf
 
-Manage book titles, authors, descriptions, and categories in `src/data/data.ts`. The Books page supports search, category filters, and sorting by title. Files in `content/books/` are not loaded or published by the site; files committed to a public repository remain visible on GitHub.
+Manage book titles, authors, and descriptions in `apps/web/src/data/data.ts`. The home page shows the first three, and the Books page lists them all.
 
 ## Dependency security
 
-The project pins pnpm **12.4.1** with an integrity hash in `package.json`. pnpm can manage the project's pinned version itself, and the GitHub Actions setup step also reads that pin. Follow the [pnpm installation guide](https://pnpm.io/installation) and check `pnpm --version` before installing.
+The project pins pnpm with an integrity hash in `package.json`. pnpm can manage the project's pinned version itself, and the GitHub Actions setup step also reads that pin. Follow the [pnpm installation guide](https://pnpm.io/installation) and check `pnpm --version` before installing.
 
 Install policy lives in `pnpm-workspace.yaml`; pnpm 11+ only reads registry/auth settings from `.npmrc`. The policy blocks lifecycle scripts and cached build side effects, pins newly added dependencies exactly, enforces peer compatibility, delays new releases for seven days, rejects missing release dates and untrusted transitive sources, and verifies lockfile entries and stored content. `trustPolicy: no-downgrade` retains the existing one-year exception for legacy releases such as `semver@6.3.1`; age alone is not proof of safety.
 
@@ -129,7 +130,7 @@ pnpm predeploy
 
 The audits include development and optional dependencies. CI and deployment stop on reported vulnerabilities, invalid/missing registry signatures, or registry errors. These checks reduce risk; they cannot detect every malicious package or unknown vulnerability.
 
-For a reported vulnerability, update the affected direct dependency to a compatible patched version, then use `pnpm audit --fix=update` for transitive fixes. Review the manifest, lockfile, and workspace configuration changes before committing. This command can add exact-version release-age exceptions for security fixes; inspect and remove them when no longer needed. Avoid broad exceptions, disabling the policy, or blindly accepting major-version overrides. No advisory exclusions, version overrides, or release-age exceptions were required for the current clean audit.
+For a reported vulnerability, update the affected direct dependency to a compatible patched version, then use `pnpm audit --fix=update` for transitive fixes. Review the manifest, lockfile, and workspace configuration changes before committing. This command can add exact-version release-age exceptions for security fixes; inspect and remove them when no longer needed. Avoid broad exceptions, disabling the policy, or blindly accepting major-version overrides. The current clean audit needs two overrides for SVGO's selector libraries, explained in `pnpm-workspace.yaml`; it needs no advisory exclusions or release-age exceptions.
 
 To upgrade the project's pnpm pin with a standalone pnpm installation, first verify the latest stable release, then run `pnpm self-update <version>` from the project directory. Review and commit the updated package-manager pin and any lockfile changes. An existing Corepack-managed installation may instead require `corepack use pnpm@<version>` until it is migrated; this is a compatibility path, not the recommended fresh setup. Running project scripts deliberately fails when dependencies are out of sync; run an explicit install to resolve it.
 
@@ -144,5 +145,5 @@ To upgrade the project's pnpm pin with a standalone pnpm installation, first ver
 **Changes merged but site not updated**
 → Check the Actions tab for a failed run; re-run it manually if needed
 
-**`pnpm predeploy` fails on type-check**
-→ Run `pnpm type-check` to see the full error output, fix TypeScript errors
+**`pnpm predeploy` fails on typecheck**
+→ Run `pnpm typecheck` to see the full error output, fix TypeScript errors

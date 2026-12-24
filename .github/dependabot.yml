@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Keep the SHA-pinned workflow actions current; review each update before merging.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci

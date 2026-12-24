@@ -1,0 +1,27 @@
+---
+import { books } from '@/data/data'
+import Base from '@/layouts/Base.astro'
+---
+
+<Base
+  title="Books"
+  description="My reading in software design, architecture, and engineering practice."
+  path="/books"
+  current="books"
+>
+  <div class="page-title">
+    <h1>Books</h1>
+    <p>My reading in software design, architecture, and engineering practice.</p>
+  </div>
+  <ul class="card rows books">
+    {books.map((book) => (
+      <li class="row">
+        <div>
+          <h2>{book.title}</h2>
+          <p>{book.author}</p>
+          <p class="muted">{book.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

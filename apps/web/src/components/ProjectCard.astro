@@ -1,0 +1,25 @@
+---
+import type { FeaturedProject, Project } from '@/data/data'
+
+interface Props {
+  project: Project | FeaturedProject
+}
+const { project } = Astro.props
+const description = 'description' in project ? project.description : undefined
+---
+
+<li class:list={['project', description && 'card']}>
+  <h3>{project.title}</h3>
+  <p class="project-summary">{project.summary}</p>
+  {description && <p class="muted">{description}</p>}
+  <p class="small muted">{project.stack}</p>
+  <div class="project-links">
+    {project.links.length === 0 && <span class="small muted">Private repository</span>}
+    {project.links.map((link) => (
+      <a class="button button-tinted" href={link.href}>
+        {link.label}
+        <span class="sr-only">{` for ${project.title}`}</span>
+      </a>
+    ))}
+  </div>
+</li>

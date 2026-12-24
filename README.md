@@ -1,47 +1,31 @@
-# George Tsatsaris — Portfolio
+# George Tsatsaris: portfolio
 
-Personal portfolio site built with Next.js 16, deployed to GitHub Pages.
+Personal site built with Astro and deployed to GitHub Pages: https://tsatsarisg.github.io/my-portfolio
 
-**Live site:** https://tsatsarisg.github.io/my-portfolio
+## Run it
 
-## Stack
-
-- **Framework:** Next.js 16 (App Router, static export)
-- **Styling:** Tailwind CSS v4
-- **Language:** TypeScript
-- **Package manager:** pnpm
-- **Deployment:** GitHub Pages via GitHub Actions
-
-## Local development
+Needs Node 26 (`.nvmrc`) and pnpm 12, which switches itself to the version pinned in `package.json`.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [http://localhost:3000/my-portfolio](http://localhost:3000/my-portfolio).
+Open http://localhost:4321/my-portfolio/.
 
-## Scripts
+| Command          | What it does                                |
+| ---------------- | ------------------------------------------- |
+| `pnpm build`     | Builds the static site into `apps/web/dist` |
+| `pnpm preview`   | Serves the built site                       |
+| `pnpm check`     | Build, typecheck, lint and format check     |
+| `pnpm format`    | Formats everything Oxfmt supports           |
+| `pnpm predeploy` | Dependency audits, then `pnpm check`        |
 
-| Script | Description |
-|--------|-------------|
-| `pnpm dev` | Start dev server |
-| `pnpm build` | Build static export to `./out` |
-| `pnpm lint` | Run ESLint |
-| `pnpm type-check` | Run TypeScript check |
-| `pnpm predeploy` | Run lint + type-check + build locally |
+## Layout
 
-## CI/CD
+- `apps/web/src/pages`: the pages
+- `apps/web/src/data/data.ts`: projects, roles and books
+- `apps/web/src/styles/global.css`: design tokens and styles
+- `apps/web/content/posts`: articles in Markdown
 
-| Trigger | Workflow | What it does |
-|---------|----------|--------------|
-| Pull request → `main` | `ci.yml` | Lint, type-check, build |
-| Push to `main` | `deploy.yml` | Lint, type-check, build, deploy to GitHub Pages |
-
-See [PUBLISHING.md](./PUBLISHING.md) for the full publishing workflow.
-
-## One-time GitHub setup
-
-Before the deploy workflow works, set Pages source to GitHub Actions:
-
-> Repository → Settings → Pages → Build and deployment → Source → **GitHub Actions**
+See [PUBLISHING.md](./PUBLISHING.md) for writing articles and deploying.
